@@ -47,6 +47,8 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 .wiki-note{border:1px solid var(--rule);border-left:3px solid var(--vu-amber);
   border-radius:3px;background:var(--panel);padding:14px 18px;color:var(--ink-2);
   font-size:14px;margin:26px 0}
+.lib-shot{margin:26px 0 8px}
+.lib-shot img{height:auto;min-height:0;opacity:1}
 </style>
 </head>
 <body>
@@ -76,7 +78,8 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 
 <h3>Find it fast</h3>
 <ul class="include-list">
-<li><strong>Search</strong> filters the grid as you type, with a one-tap clear.</li>
+<li><strong>Search every shelf at once</strong>: one box above the shelf list looks through IKANDY, Artists, 3D Worlds, Game, MilkDrop, My Scenes, Images, Custom, Loops and Favorites together and groups what it finds by shelf. Click a result to play it; each group has an <strong>Open shelf</strong> button that shows every match there, and a star adds or removes a favorite without leaving the results. Press <strong>/</strong> or <strong>Ctrl+F</strong> to jump to the box; Escape clears the search first, and closes the Preset Finder on the next press. The Workshop keeps its own search on its own shelf.</li>
+<li><strong>Search a shelf</strong>: a shelf&rsquo;s own search box filters its grid as you type.</li>
 <li><strong>Category tabs</strong> inside MilkDrop narrow the pool: All, Reactive (from the <a href="visualizers.html">reactivity scan</a>), your Custom presets, and more.</li>
 <li><strong>Maker pills</strong> filter MilkDrop by preset author with one click; GLSL and WebGPU get the same artist pills for their scenes.</li>
 <li><strong>Random</strong> pulls one look from the current pool and drops you straight back on the stage.</li>
@@ -93,14 +96,22 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 <h3>Previews</h3>
 <p>Hover any MilkDrop card and it live-renders in a preview popup. Scene cards on the visual, WebGPU, and Spout tabs play a cached clip on hover instead, so previews stay instant. Click any card to put it on the stage immediately.</p>
 
-<h3>My Scenes</h3>
-<p>Scenes you compose or generate land in MY SCENES. Each card can be replayed, renamed, or deleted. Imported presets start as pending; promote the keepers into your own Custom category with one action.</p>
+<figure class="lib-shot">
+  <img class="guide-screenshot" src="../assets/product/ikandy-196-search.png" width="1280" height="720" loading="lazy" alt="The library with neon typed in the search box above the shelves: 14 results on 2 shelves, grouped under IKANDY and MilkDrop, each group with an Open shelf button.">
+</figure>
+
+<h3>My Scenes and Artists</h3>
+<p>Scenes you compose or generate land in MY SCENES. Shaders you <a href="shader-import.html">import</a> yourself live there too, in their own <strong>Your Shaders</strong> section at the top, still credited to their artist. Each card can be replayed, renamed, or deleted. Imported presets start as pending; promote the keepers into your own Custom category with one action.</p>
+<p>The <strong>ARTISTS</strong> shelf holds the scenes you download from the <a href="workshop.html">Workshop</a>, under the name of their maker, beside the credited scenes IKANDY ships, and scenes you saved show their covers there. The LUMINAL world tours you unlock sit on the Game shelf beside the game. Opening the library takes you to what is playing and marks its card.</p>
+<figure class="lib-shot">
+  <img class="guide-screenshot" src="../assets/product/ikandy-196-artists.png" width="1280" height="720" loading="lazy" alt="The Artists shelf in grid view, filtered by maker pills All, Bats586, mrange and Sabo Sugi, with each maker's scenes grouped under their name and shown with covers.">
+</figure>
 
 <h3>Saving, editing, versions</h3>
 <p>From the Studio, <strong>Save as New</strong> creates a fresh asset and <strong>Overwrite</strong> updates the one you are editing. Originals and templates are protected: they can only be saved as new, never overwritten, and a duplicate-name guard keeps two assets from colliding.</p>
 
 <h3>File types</h3>
-<p>The image library accepts PNG, JPEG, WebP, GIF, BMP, and SVG, and feeds both backgrounds and the <a href="logo.html">logo maker</a>. Shaders paste in as GLSL or WGSL text, MilkDrop presets load as either classic <code>.milk</code> files or Butterchurn <code>.json</code> (IKANDY converts <code>.milk</code> itself on import, so there is no separate converter to run), and AI scenes travel as .vis packages with their provenance intact.</p>
+<p>The image library accepts PNG, JPEG, WebP, GIF, BMP, and SVG, and feeds both backgrounds and the <a href="logo.html">logo maker</a>. Shaders come in through <a href="shader-import.html">Shader Import</a> as Shadertoy code or JSON exports, ISF, GLSL Sandbox, KodeLife, Bonzomatic, GLSL or WGSL, MilkDrop presets load as either classic <code>.milk</code> files or Butterchurn <code>.json</code> (IKANDY converts <code>.milk</code> itself on import, so there is no separate converter to run), and AI scenes travel as .vis packages with their provenance intact.</p>
 
 <div class="callout tip">
 <span class="callout-label">Browse music and visuals together</span>
