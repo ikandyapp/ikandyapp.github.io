@@ -64,6 +64,7 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 .si-tbl th{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
   color:var(--ink-3);background:var(--panel);white-space:nowrap}
 .si-tbl td code{white-space:nowrap}
+.si-tbl .si-grp th{color:var(--ink);border-top:1px solid var(--rule)}
 .si-formula{border:1px solid var(--rule);border-left:3px solid var(--hue,#33c9e0);
   border-radius:var(--radius);background:var(--panel);padding:14px 18px;margin:20px 0;
   font-family:var(--mono);font-size:13px;line-height:1.7;color:var(--ink);overflow-x:auto}
@@ -359,32 +360,80 @@ value = clamp(knob &times; (1 + band &times; gain), min, max)</div>
 <h2>Layer three: straight into the source</h2>
 <p class="lead">The fastest loop. The code box is the editor: type in it and press Ctrl+Enter to reload. IKANDY declares all of these for you, so just read them.</p>
 
+<p>Every signal a shader can read is below. A WGSL shader reads the same signal as a field of <code>u</code>. Speed says how the value moves: <em>fast</em> follows the sound closely, <em>medium</em> is gentler, <em>slow</em> moves over seconds, <em>beat</em> moves with the beat and the bar, <em>brief</em> is a short one-shot, <em>pulse</em> is 1 for a moment and then 0, and <em>control</em> follows a player setting. A blank cell means the reference does not promise a number.</p>
+
+<div class="wiki-note"><strong>Using a confidence.</strong> Many signals come with a confidence from 0 to 1. Multiply a slow effect by it, so the effect fades out when IKANDY is unsure: <code>u_dropExpected * clamp(u_dropConfidence, 0.0, 1.0)</code>.</div>
+
 <div class="si-tbl">
 <table>
-<thead><tr><th>Uniform</th><th>What it carries</th></tr></thead>
+<thead><tr><th>GLSL</th><th>WGSL</th><th>What it carries</th><th>Range</th><th>Speed</th></tr></thead>
 <tbody>
-<tr><td><code>u_bass</code> <code>u_mid</code> <code>u_treble</code></td><td>The three bands, after the Console knobs and Intensity. Fast.</td></tr>
-<tr><td><code>u_bassS</code> <code>u_midS</code> <code>u_trebS</code></td><td>The same bands, smoothed. Use these for anything that should glide.</td></tr>
-<tr><td><code>u_bassEased</code> <code>u_midEased</code> <code>u_trebleEased</code></td><td>The same bands, eased another way (gentler than the raw bands).</td></tr>
-<tr><td><code>u_level</code> <code>u_rms</code></td><td>The overall level of the bands you receive: their mean and their RMS.</td></tr>
-<tr><td><code>u_kickTight</code></td><td>The kick drum, read from 50 to 110 Hz. The main pulse.</td></tr>
-<tr><td><code>u_snare</code></td><td>The snare, the backbeat. Good for color flares.</td></tr>
-<tr><td><code>u_hihat</code></td><td>The 6 to 16 kHz tick. Fine sparkle.</td></tr>
-<tr><td><code>u_subBass</code></td><td>20 to 60 Hz rumble. Slow glow and depth.</td></tr>
-<tr><td><code>u_air</code></td><td>16 to 22 kHz sheen. Slow shimmer.</td></tr>
-<tr><td><code>u_bassHit</code> <code>u_midHit</code> <code>u_trebHit</code></td><td>A spike at the start of each new sound in that band.</td></tr>
-<tr><td><code>u_buildup</code> <code>u_peak</code> <code>u_calm</code> <code>u_sustain</code></td><td>The shape of the song: climbing to a drop, the drop, the breakdown, how big this part is. These move over seconds, not beats.</td></tr>
-<tr><td><code>u_arc</code> <code>u_release</code></td><td>Building or releasing (minus 1 to 1), and a brief crack on the drop.</td></tr>
-<tr><td><code>u_beat</code> <code>u_beatPhase</code> <code>u_barPhase</code> <code>u_bpm</code></td><td>The live beat clock: a pulse on each beat, where you are inside the beat and the bar, and the tempo.</td></tr>
-<tr><td><code>u_mcImpact</code> <code>u_mcRecoil</code> <code>u_mcFollow</code> <code>u_mcTurn</code> and more</td><td>The Motion Conductor: twenty channels from hits on the beat to builds and drops.</td></tr>
-<tr><td><code>u_downbeat</code> <code>u_dropExpected</code> <code>u_dropConfirmed</code> <code>u_phrase8Phase</code> and more</td><td>The Musical Director: bars, 8, 16 and 32 bar phrases, section changes and drops, each with a confidence.</td></tr>
-<tr><td><code>u_drive</code></td><td>The effective drive Intensity sets, 0 to 2, for parts of your shader that do not read audio. The bands already include it.</td></tr>
-<tr><td><code>u_volume</code></td><td>Older overall loudness. <code>u_level</code> and <code>u_rms</code> are the better reads.</td></tr>
+<tr class="si-grp"><th colspan="5">Bands and level</th></tr>
+<tr><td><code>u_bass</code> <code>u_mid</code> <code>u_treble</code></td><td><code>u.bass</code> <code>u.mid</code> <code>u.treble</code></td><td>The three bands, low, middle and high, after the Console knobs and Intensity.</td><td></td><td>fast</td></tr>
+<tr><td><code>u_bassS</code> <code>u_midS</code> <code>u_trebS</code></td><td>GLSL only</td><td>The same bands, smoothed. Use these for anything that should glide.</td><td></td><td>slow</td></tr>
+<tr><td><code>u_bassEased</code> <code>u_midEased</code> <code>u_trebleEased</code></td><td><code>u.bassEased</code> <code>u.midEased</code> <code>u.trebleEased</code></td><td>The same bands, eased another way (gentler than the raw bands).</td><td></td><td>medium</td></tr>
+<tr><td><code>u_level</code> <code>u_rms</code></td><td><code>u.level</code> <code>u.rms</code></td><td>The overall level of the bands you receive: their mean and their RMS. The reads to use for overall response.</td><td></td><td>medium</td></tr>
+<tr><td><code>u_volume</code></td><td><code>u.volume</code></td><td>Older overall loudness. In WGSL on WebGPU it reads 1. Prefer <code>u_level</code> and <code>u_rms</code>.</td><td></td><td>medium</td></tr>
+<tr><td><code>u_drive</code></td><td><code>u.intensity</code></td><td>The drive the Intensity fader sets, for parts of your shader that do not read audio. The bands already include it, so never multiply them by it again.</td><td>0 to 2</td><td>control</td></tr>
+<tr class="si-grp"><th colspan="5">Drums</th></tr>
+<tr><td><code>u_kickTight</code></td><td><code>u.kickTight</code></td><td>The kick drum. The main pulse.</td><td>0 to 1</td><td>fast</td></tr>
+<tr><td><code>u_snare</code></td><td><code>u.snare</code></td><td>The snare, the backbeat. Good for color flares.</td><td>0 to 1</td><td>fast</td></tr>
+<tr><td><code>u_hihat</code></td><td><code>u.hihat</code></td><td>The hi-hat tick. Fine sparkle.</td><td>0 to 1</td><td>fast</td></tr>
+<tr><td><code>u_subBass</code></td><td><code>u.subBass</code></td><td>Deep rumble. Slow glow and depth.</td><td>0 to 1</td><td>slow</td></tr>
+<tr><td><code>u_air</code></td><td><code>u.air</code></td><td>The top sheen. Slow shimmer.</td><td>0 to 1</td><td>slow</td></tr>
+<tr><td><code>u_bassHit</code> <code>u_midHit</code> <code>u_trebHit</code></td><td><code>u.bassHit</code> <code>u.midHit</code> <code>u.trebHit</code></td><td>A spike at the start of each new sound in that band.</td><td>0 to 1</td><td>fast</td></tr>
+<tr class="si-grp"><th colspan="5">Song shape</th></tr>
+<tr><td><code>u_sustain</code></td><td><code>u.sustain</code></td><td>How big this part of the song is.</td><td>0 to 1</td><td>slow</td></tr>
+<tr><td><code>u_buildup</code></td><td><code>u.buildup</code></td><td>The climb toward a drop.</td><td>0 to 1</td><td>slow</td></tr>
+<tr><td><code>u_peak</code></td><td><code>u.peak</code></td><td>The held climax after a build: the drop section.</td><td>0 to 1</td><td>slow</td></tr>
+<tr><td><code>u_calm</code></td><td><code>u.calm</code></td><td>A true comedown or breakdown, quiet after activity.</td><td>0 to 1</td><td>slow</td></tr>
+<tr><td><code>u_arc</code></td><td><code>u.arc</code></td><td>The song&rsquo;s direction: above 0 while building, below 0 while releasing.</td><td>minus 1 to 1</td><td>slow</td></tr>
+<tr><td><code>u_release</code></td><td><code>u.release</code></td><td>The drop itself: a crack that fades in a fraction of a second.</td><td>0 to 1</td><td>brief</td></tr>
+<tr class="si-grp"><th colspan="5">Beat clock</th></tr>
+<tr><td><code>u_beat</code></td><td><code>u.beat</code></td><td>A pulse on each beat that fades before the next one.</td><td>0 to 1</td><td>beat</td></tr>
+<tr><td><code>u_beatPhase</code></td><td><code>u.beatPhase</code></td><td>Where you are inside the current beat, like a metronome.</td><td>0 to 1</td><td>beat</td></tr>
+<tr><td><code>u_barPhase</code></td><td><code>u.barPhase</code></td><td>Where you are across a four beat bar. Switch patterns or palettes on the bar line, not every beat.</td><td>0 to 1</td><td>beat</td></tr>
+<tr><td><code>u_bpm</code></td><td><code>u.bpm</code></td><td>The tempo. It reads 120 until IKANDY has the beat, so never let the beat be the only thing that lights the picture.</td><td>beats per minute</td><td></td></tr>
+<tr class="si-grp"><th colspan="5">Motion Conductor</th></tr>
+<tr><td><code>u_mcImpact</code></td><td><code>u.mcImpact</code></td><td>The hit as light: strongest on the first beat of the bar, gone before the next beat.</td><td>0 to 1</td><td>beat</td></tr>
+<tr><td><code>u_mcRecoil</code></td><td><code>u.mcRecoil</code></td><td>The hit as motion: a small dip before the beat, the punch, then a settle.</td><td>minus 0.25 to 1</td><td>beat</td></tr>
+<tr><td><code>u_mcFollow</code></td><td><code>u.mcFollow</code></td><td>The recoil carried into a second element a moment later.</td><td>minus 0.25 to 1</td><td>beat</td></tr>
+<tr><td><code>u_mcAccent</code></td><td><code>u.mcAccent</code></td><td>How much weight the latest hit carries in the bar. The first beat weighs the most.</td><td>0 to 1</td><td>beat</td></tr>
+<tr><td><code>u_mcBeatLead</code></td><td><code>u.mcBeatLead</code></td><td>The wind-up just before the next beat: a faint gather.</td><td>0 to 1</td><td>beat</td></tr>
+<tr><td><code>u_mcTension</code></td><td><code>u.mcTension</code></td><td>A build piling up. It lets go at the drop.</td><td>0 to 1</td><td>slow</td></tr>
+<tr><td><code>u_mcDrop</code></td><td><code>u.mcDrop</code></td><td>The payoff on a confirmed drop. Fades in under a second.</td><td>0 to 1</td><td>brief</td></tr>
+<tr><td><code>u_mcReign</code></td><td><code>u.mcReign</code></td><td>The held state after a drop, while the section stays big. Fades over seconds after it ends.</td><td>0 to 1</td><td>slow</td></tr>
+<tr><td><code>u_mcCallback</code></td><td><code>u.mcCallback</code></td><td>A flare when a section returns or a second drop arrives. Good for recalling the first drop&rsquo;s color.</td><td>0 to 1</td><td>brief</td></tr>
+<tr><td><code>u_mcBudget</code></td><td><code>u.mcBudget</code></td><td>How much this section may spend: high in a drop, low in a calm part. Hold accents back with it.</td><td>0 to 1</td><td>slow</td></tr>
+<tr><td><code>u_mcFlowRate</code></td><td><code>u.mcFlowRate</code></td><td>The section&rsquo;s pace: above 1 in a drop, below 1 in a breakdown, exactly 1 at Intensity off.</td><td>0.5 to 1.4</td><td>slow</td></tr>
+<tr><td><code>u_mcFlowOffset</code></td><td><code>u.mcFlowOffset</code></td><td>Add it to your clock (<code>u_time + u_mcFlowOffset</code>) so the section sets the pace of your motion. Never multiply time by an audio value.</td><td>seconds</td><td></td></tr>
+<tr><td><code>u_mcTurn</code></td><td><code>u.mcTurn</code></td><td>A destination per phrase: eases to a new value over a few seconds at a phrase or section change.</td><td>minus 1 to 1</td><td>slow</td></tr>
+<tr><td><code>u_mcSectionKind</code></td><td><code>u.mcSectionKind</code></td><td>Which kind of section is playing: 0 unknown, 1 buildup, 2 drop, 3 high energy, 4 breakdown, 5 calm, 6 release, 7 outro.</td><td>0 to 7, whole numbers</td><td></td></tr>
+<tr><td><code>u_mcSectionAge</code></td><td><code>u.mcSectionAge</code></td><td>How long the current kind of section has been playing.</td><td>seconds</td><td></td></tr>
+<tr><td><code>u_mcKindConfidence</code></td><td><code>u.mcKindConfidence</code></td><td>How sure IKANDY is of the section kind.</td><td>0 to 1</td><td></td></tr>
+<tr><td><code>u_mcHitIndex</code></td><td><code>u.mcHitIndex</code></td><td>Counts up by one on every hit.</td><td>a count</td><td>beat</td></tr>
+<tr><td><code>u_mcHitSeed</code></td><td><code>u.mcHitSeed</code></td><td>A new value on every hit. Use it to vary where the next accent lands.</td><td>0 to 1</td><td>beat</td></tr>
+<tr><td><code>u_mcLocked</code></td><td><code>u.mcLocked</code></td><td>1 while IKANDY has the beat and hits land on it, 0 otherwise.</td><td>0 or 1</td><td></td></tr>
+<tr><td><code>u_mcGate</code></td><td><code>u.mcGate</code></td><td>How much of the music response is on: 0 at Intensity off. The other channels already include it.</td><td>0 to 1</td><td>control</td></tr>
+<tr class="si-grp"><th colspan="5">Musical Director</th></tr>
+<tr><td><code>u_downbeat</code></td><td><code>u.downbeat</code></td><td>The first beat of each bar.</td><td>0 or 1</td><td>beat</td></tr>
+<tr><td><code>u_barConfidence</code></td><td><code>u.barConfidence</code></td><td>How sure IKANDY is of where the bar starts.</td><td>0 to 1</td><td></td></tr>
+<tr><td><code>u_phrase8Phase</code> <code>u_phrase16Phase</code> <code>u_phrase32Phase</code></td><td><code>u.phrase8Phase</code> <code>u.phrase16Phase</code> <code>u.phrase32Phase</code></td><td>Where you are across a phrase of 8, 16 or 32 bars. Good for slow sweeps of palette or light.</td><td>0 to 1</td><td>slow</td></tr>
+<tr><td><code>u_phrase8Boundary</code> <code>u_phrase16Boundary</code> <code>u_phrase32Boundary</code></td><td><code>u.phrase8Boundary</code> <code>u.phrase16Boundary</code> <code>u.phrase32Boundary</code></td><td>The start of a new phrase of that length.</td><td>0 or 1</td><td>pulse</td></tr>
+<tr><td><code>u_phrase8Confidence</code> <code>u_phrase16Confidence</code> <code>u_phrase32Confidence</code></td><td><code>u.phrase8Confidence</code> <code>u.phrase16Confidence</code> <code>u.phrase32Confidence</code></td><td>How sure IKANDY is of that phrase.</td><td>0 to 1</td><td></td></tr>
+<tr><td><code>u_sectionChange</code></td><td><code>u.sectionChange</code></td><td>A new section of the song has started.</td><td>0 or 1</td><td>pulse</td></tr>
+<tr><td><code>u_sectionChangeConfidence</code></td><td><code>u.sectionChangeConfidence</code></td><td>How sure IKANDY is of that section change.</td><td>0 to 1</td><td></td></tr>
+<tr><td><code>u_sectionConfidence</code></td><td><code>u.sectionConfidence</code></td><td>How sure IKANDY is of the section now playing.</td><td>0 to 1</td><td></td></tr>
+<tr><td><code>u_dropExpected</code></td><td><code>u.dropExpected</code></td><td>A drop is on its way. Arm the scene: dim slightly, tighten the palette, hold the breath.</td><td>0 or 1</td><td></td></tr>
+<tr><td><code>u_dropConfirmed</code></td><td><code>u.dropConfirmed</code></td><td>The drop has landed. Fire the section&rsquo;s biggest light moment.</td><td>0 or 1</td><td>pulse</td></tr>
+<tr><td><code>u_dropConfidence</code></td><td><code>u.dropConfidence</code></td><td>How sure IKANDY is of the drop.</td><td>0 to 1</td><td></td></tr>
+<tr><td><code>u_overallBuildup</code> <code>u_overallRelease</code></td><td><code>u.overallBuildup</code> <code>u.overallRelease</code></td><td>The song&rsquo;s big arc: buildup lifts toward the drop, release exhales after it.</td><td>0 to 1</td><td>slow</td></tr>
+<tr><td><code>u_paletteEpoch</code></td><td><code>u.paletteEpoch</code></td><td>Steps up by one at each new section. Give each section its own colors: <code>fract(u_paletteEpoch * 0.61803)</code>.</td><td>a count</td><td></td></tr>
 </tbody>
 </table>
 </div>
 
-<p>The kick, snare, hi-hat, sub and air signals come from frequency bands of the whole mix, not separate instrument tracks. A WGSL shader reads the same signals as fields (<code>u.bass</code>, <code>u.kickTight</code>, <code>u.level</code> and so on), plus <code>spectrumAt(x)</code> and <code>waveformAt(x)</code>, which read the whole spectrum and waveform from 0 to 1. A tabbed GLSL shader reads them from an input set to Live audio instead.</p>
+<p>The drum signals are read from the whole mix, not from separate instrument tracks. At Intensity off the raw bands and the Motion Conductor channels are exactly 0 (the pace is 1), and the clocks keep running. A WGSL shader also gets <code>spectrumAt(x)</code> and <code>waveformAt(x)</code>, which read the whole spectrum and waveform from 0 to 1. A tabbed GLSL shader reads them from an input set to Live audio instead.</p>
 
 <p><strong>Shader-site code works.</strong> A tabbed shader gets <code>iTime</code>, <code>iResolution</code>, <code>iMouse</code> (dragging is approximate), <code>iFrame</code>, <code>iTimeDelta</code>, <code>iFrameRate</code>, <code>iDate</code>, and <code>iChannelResolution</code> and <code>iChannelTime</code> for its four inputs. <code>iSampleRate</code> is a fixed 44100, for compatibility only.</p>
 
