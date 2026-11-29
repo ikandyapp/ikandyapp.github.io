@@ -8,7 +8,7 @@
 <title>Loops + recording : IKANDY user guide</title>
 <link rel="canonical" href="https://ikandy.app/guide/loops.html">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IKANDY","item":"https://ikandy.app/"},{"@type":"ListItem","position":2,"name":"User guide","item":"https://ikandy.app/guide.html"},{"@type":"ListItem","position":3,"name":"Loops + recording : IKANDY user guide","item":"https://ikandy.app/guide/loops.html"}]}</script>
-<meta name="description" content="Your own video loops as a layer in the show, plus F9 replay, Shift+F9 recording and bar-locked loop capture.">
+<meta name="description" content="Your own video loops as a layer in the show, plus F9 recording and bar-locked loop capture.">
 <link rel="icon" href="../icon.ico">
 <!-- Consent-based website analytics are managed by analytics.js; Google Analytics is not loaded before opt-in. -->
 <script src="../assets/analytics-bootstrap.js"></script>
@@ -68,7 +68,7 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 <main id="main-content" class="wiki-wrap" style="--hue:#37d9b5">
   <div class="crumb"><a href="../guide.html">User guide</a><span>/</span><span class="hueled" aria-hidden="true"></span><span style="color:var(--ink-2)">Loops + recording</span></div>
   <h1>Loops + recording</h1>
-  <p class="wiki-lead">Your own video loops as a layer in the show, plus F9 replay, Shift+F9 recording and bar-locked loop capture.</p>
+  <p class="wiki-lead">Your own video loops as a layer in the show, plus F9 recording and bar-locked loop capture.</p>
   
 
 <section>
@@ -80,26 +80,25 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
     <li>Open the Library and the <strong>LOOPS</strong> tab. Press <strong>Add Video</strong>, or drop a video anywhere in the IKANDY window. MP4, WebM, MOV, M4V and MKV are accepted; the file is copied into your library, deduplicated, and given a cover.</li>
     <li>Click a loop to play it. The Library closes, the playing canvas comes forward, and the INPUT effects go to AUTO.</li>
     <li>Each card has a favorite and a name you can set. Loops play muted: the reaction always comes from the audio source IKANDY is listening to.</li>
-    <li>Loops do not join AUTO rotation on their own. A fresh install ships with one starter clip, a 30 second Big Buck Bunny excerpt (Blender Foundation, CC BY 3.0), so the library is never empty.</li>
+    <li>The AUTO menu has a Loops choice that cycles your video loops, and a loop you star shows on Favorites, so AUTO or PILOT can play it with your other favorites. A fresh install ships with one starter clip, a 30 second Big Buck Bunny excerpt (Blender Foundation, CC BY 3.0), so the library is never empty.</li>
   </ol>
 
   <h3>HDR loops</h3>
   <p>High bit depth video keeps its color and highlight range through Loops, MIX and the canvas, and Image Studio plays HDR loops natively. Display P3 video keeps its gamut all the way to the screen.</p>
 
-  <h3>Replay and record</h3>
+  <h3>Record</h3>
   <ul class="b">
-    <li><strong><kbd>F9</kbd> saves the last 30 seconds.</strong> Rolling replay keeps a buffer running in the background so F9 has those seconds. It is off by default because it costs some GPU, and pressing F9 turns it on for you.</li>
-    <li><strong><kbd>Shift</kbd> + <kbd>F9</kbd> records from now until you press it again</strong> and saves the clip, whether or not Replay is on. It pauses automatically when you turn on span, mirror or wallpaper.</li>
-    <li>Turning on Spout or NDI output pauses the background replay recorder so the live feed stays smooth. Press F9 again after the show if you want the replay back.</li>
+    <li><strong><kbd>F9</kbd> or the Record button starts a recording</strong>; press either again to stop it and save the clip as one file. Right-click the Record button to choose the recording shape.</li>
+    <li>A recording stops and saves itself when you turn on span, mirror, wallpaper, Spout or NDI, so the live output stays smooth.</li>
     <li>In Stage, the CAPTURE bank records 8, 16 or 32 bar loops locked to the live tempo.</li>
   </ul>
 
-  <h3>Export settings</h3>
-  <p>In <strong>Setup, OUTPUT</strong>, beside the Replay switch: <strong>Export quality</strong> SOCIAL (1080p at 60 frames per second, sized for social platforms) or MASTER (the native render resolution and a much higher bitrate, for editing); <strong>Export format</strong> MP4 (H.264 and AAC, the one container Instagram, TikTok and X all accept) or WEBM (VP9 and Opus, encoded in software, so slower); <strong>Recording dynamic range</strong> SDR, SDR 10 BIT, HDR PQ or HDR HLG; and the <strong>Recording watermark</strong> switch. Changing quality, format or range restarts the replay buffer.</p>
+  <h3>Recording settings</h3>
+  <p>In <strong>Setup, OUTPUT</strong>: <strong>Recordings save to</strong> picks the folder (Videos\IKANDY by default; if the folder is missing, IKANDY saves to the default and tells you). <strong>Recording quality</strong> is SHARE (1080p at 60 frames a second, H.264 in MP4, the file every platform takes) or FULL SIZE (the show&rsquo;s own resolution at a higher bitrate, offered only when your graphics card can encode that size). <strong>Recording ratio</strong> is Window, 16:9, 9:16, 4:5 or 1:1: Window records the whole picture, the others record the middle of it for phones and feeds, and thin lines on the window show what is recorded. The <strong>Recording watermark</strong> switch puts a small IKANDY mark on saved recordings only.</p>
 
   <div class="callout tip">
     <span class="callout-label">Tier note</span>
-    F9 replay, Shift+F9 recording and loop export are free for everyone, with a watermark on the clip; turning the watermark off is a Pro feature. Adding, playing and starring your own video loops is open at every tier. Running Capture FX over a loop ships in the Studio tier, which is not on Steam yet. See <a href="../pricing/index.html">pricing</a>. The Steam page is authoritative.
+    Recording is free for everyone, with a watermark on the clip; turning the watermark off is a Pro feature. The CAPTURE bank&rsquo;s bar-locked loops are part of Stage, in the Studio tier. Adding, playing and starring your own video loops is open at every tier. Running Capture FX over a loop ships in the Studio tier, which is not on Steam yet. See <a href="../pricing/index.html">pricing</a>. The Steam page is authoritative.
   </div>
 </section>
 
