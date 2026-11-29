@@ -540,7 +540,7 @@ footer.ftr a{text-decoration:none}
         <div class="card">
           <div class="card-icon">📦</div>
           <div class="card-h">Publish to Steam Workshop</div>
-          <p class="card-p">Import your scene in IKANDY Pro and submit it to the Workshop yourself. Anyone who subscribes gets it inside IKANDY, reacting to their own music.</p>
+          <p class="card-p">Import your shader in IKANDY Pro and publish it to the Workshop yourself. Downloads are free on every tier: anyone who takes it gets it inside IKANDY, on the Artists shelf under your name, reacting to their own music.</p>
         </div>
         <div class="card">
           <div class="card-icon">🔗</div>
@@ -561,8 +561,8 @@ footer.ftr a{text-decoration:none}
       <div class="featured">
         <p class="featured-eyebrow">The model</p>
         <div class="featured-body">
-          <p>Open the Visualizer Studio in IKANDY Pro and use the <strong>Import</strong> tab: paste your GLSL or WGSL, drop a Shadertoy export, build multipass (Common plus Buffers A to D), or link your Shadertoy account to bring in your own shaders with verified authorship. Make it react with the built-in reactivity tools, save it, and it is yours to perform.</p>
-          <p>When it is ready, submit it to <strong>Steam Workshop</strong> from inside the app. You pick the credit line (your Steam persona, your IKANDY handle, or your Shadertoy name), you affirm you hold the rights, and your artist name and link ship inside the scene package. Subscribers see your credit on screen while your art plays to their music.</p>
+          <p>Open <strong>Create</strong>, then <strong>Shader Import</strong>, in IKANDY Pro. Paste your code or drop a file: Shadertoy code or its JSON export, ISF, GLSL Sandbox, KodeLife, Bonzomatic, GLSL or WGSL, single pass or multipass (Common plus Buffers A to D), with a picture of your choice on each image input. Or link your Shadertoy account to bring in your own shaders with verified authorship. Make it react with IGNITE (your own AI key, every change shown to you first) or Basic (no AI, one click), give it knobs, save it, and it is yours to perform. <a href="guide/shader-import.html">The Shader Import guide</a> walks through every step.</p>
+          <p>When it is ready, press <strong>Publish to Workshop</strong> inside the app. You pick the credit line (your Steam persona, your IKANDY handle, or your Shadertoy name), you affirm you hold the rights, and your artist name and link ship inside the scene package. Subscribers see your credit on screen while your art plays to their music.</p>
         </div>
       </div>
     </section>
@@ -572,7 +572,7 @@ footer.ftr a{text-decoration:none}
       <p class="section-tag">What we're looking for</p>
       <h2 class="section-title">If it visualizes music, we want to see it</h2>
       <ul class="want-list">
-        <li><span class="bullet">01</span><span><strong>GLSL fragment shaders</strong>: Shadertoy-style, single pass or full multipass. Imports today, straight into the app.</span></li>
+        <li><span class="bullet">01</span><span><strong>GLSL fragment shaders</strong>: Shadertoy-style, single pass or full multipass, plus ISF, GLSL Sandbox, KodeLife and Bonzomatic. Imports today, straight into the app.</span></li>
         <li><span class="bullet">02</span><span><strong>WGSL shaders</strong>: WebGPU-native fragment work. Paste it in and the app compiles it.</span></li>
         <li><span class="bullet">03</span><span><strong>Your Shadertoy catalog</strong>: link your account once and import your own shaders with verified authorship attached.</span></li>
         <li><span class="bullet">04</span><span><strong>Three.js / generative / MilkDrop work</strong>: not importable in-app yet; these go through the featured program below.</span></li>
@@ -582,10 +582,10 @@ footer.ftr a{text-decoration:none}
     <!-- BEFORE YOU SUBMIT -->
     <section class="block">
       <p class="section-tag">Before you submit</p>
-      <h2 class="section-title">Read the Scene Contract</h2>
-      <p class="card-p">Every IKANDY scene has to be <strong>genuinely audio-reactive</strong>: that is the one load-bearing rule, and it is checked automatically before anything ships. The <strong>Scene Contract</strong> is the technical reference: the audio surface your scene receives each frame (bands, smoothed bands, kick/beat events, FFT), the lifecycle hooks per category (fragment&nbsp;/ canvas2d / Three.js / WebGPU compute), the color-space contract, who owns which GPU resources, and exactly how reactivity is verified.</p>
-      <p class="card-p">You don't have to memorize it: the app's reactivity tools do most of the fitting for you. But if you want your scene to drop in clean, this is the spec it will be measured against.</p>
-      <a href="scene-contract.html" class="featured-link">Read the Scene Contract →</a>
+      <h2 class="section-title">Read the Shader Contract</h2>
+      <p class="card-p">IKANDY is a music visualizer, so make your work <strong>genuinely audio-reactive</strong>. The <strong>IKANDY Shader Contract</strong> says, in plain words, what a shader can ask IKANDY for and what IKANDY gives it: the bands, the drums read from the mix, the beat and the shape of the song, live audio on an input, your own knobs on the console, credit, the formats IKANDY reads, and what it does when a shader asks for something it cannot give.</p>
+      <p class="card-p">You don't have to memorize it: the app's reactivity tools do most of the fitting for you. But if you want your shader to drop in clean, this is the list to write against.</p>
+      <a href="guide/shader-import.html#contract" class="featured-link">Read the Shader Contract →</a>
     </section>
 
     <!-- HOW TO SUBMIT -->
@@ -595,10 +595,10 @@ footer.ftr a{text-decoration:none}
       <div class="submit-block">
         <p class="submit-help">No portal, no email, no waiting on review. Publishing is self-serve in IKANDY Pro:</p>
         <ul class="include-list">
-          <li>Open the <strong>Visualizer Studio</strong> and switch to the <strong>Import</strong> tab</li>
+          <li>Open <strong>Create</strong>, then <strong>Shader Import</strong></li>
           <li>Paste or drop your shader, or link your Shadertoy account and import your own work</li>
-          <li>Tune the audio reactivity and save it to My Scenes</li>
-          <li>Pick <strong>Submit to Steam Workshop</strong>, choose your credit line, and affirm you hold the rights</li>
+          <li>Make it react, set the artist, and Save it to My Scenes (your knobs are saved where you left them)</li>
+          <li>Press <strong>Publish to Workshop</strong>, choose your credit line, and affirm you hold the rights</li>
           <li>Accept Steam's Workshop terms once (Steam keeps new items hidden until you do)</li>
         </ul>
         <p class="submit-help" style="margin-top:22px"><strong>Want to be featured in IKANDY itself?</strong> The curated program continues alongside the Workshop: selected work gets bundled with the app, with credit on the <a href="credits.html" style="color:inherit;">credits page</a> and terms agreed in writing first.</p>
