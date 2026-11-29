@@ -8,7 +8,7 @@
 <title>Shader import + reactivity : IKANDY user guide</title>
 <link rel="canonical" href="https://ikandy.app/guide/shader-import.html">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IKANDY","item":"https://ikandy.app/"},{"@type":"ListItem","position":2,"name":"User guide","item":"https://ikandy.app/guide.html"},{"@type":"ListItem","position":3,"name":"Shader import + reactivity : IKANDY user guide","item":"https://ikandy.app/guide/shader-import.html"}]}</script>
-<meta name="description" content="Paste a shader, drive it from the music. Console knobs, your own knobs, and the audio uniforms. No AI key needed.">
+<meta name="description" content="Bring a shader into IKANDY step by step, make it react to the sound IKANDY hears, and read the IKANDY Shader Contract: what a shader can ask for and what IKANDY gives it.">
 <link rel="icon" href="../icon.ico">
 <!-- Consent-based website analytics are managed by analytics.js; Google Analytics is not loaded before opt-in. -->
 <script src="../assets/analytics-bootstrap.js"></script>
@@ -77,6 +77,13 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
   text-transform:uppercase;color:var(--vu-amber)}
 .si-knobs .rg{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin:4px 0 7px}
 .si-knobs .ds{font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.si-shot{margin:26px 0 8px}
+.si-shot img{height:auto;min-height:0;opacity:1}
+.si-video{margin:26px 0 8px}
+.si-video video{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:var(--radius);background:#000}
+.si-video-cap{color:var(--ink-2);font-size:14px;margin:0 0 10px}
+.si-video-steps{color:var(--ink-2);font-size:14px;margin:12px 0 0;padding-left:22px}
+.si-video-steps li{margin:4px 0}
 </style>
 </head>
 <body>
@@ -98,175 +105,307 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 <main id="main-content" class="wiki-wrap" style="--hue:#33c9e0">
   <div class="crumb"><a href="../guide.html">User guide</a><span>/</span><span class="hueled" aria-hidden="true"></span><span style="color:var(--ink-2)">Shader import + reactivity</span></div>
   <h1>Shader import + reactivity</h1>
-  <p class="wiki-lead">Paste a shader, drive it from the music. Three layers, in the order to reach for them: the knobs that already exist, your own knobs from one comment block, then the audio uniforms read straight from your code. None of it needs an AI key.</p>
+  <p class="wiki-lead">A shader is a small program, usually one text file, that paints a picture on your graphics card, frame after frame. Bring one into IKANDY and it can react to the sound IKANDY hears. This page walks through the Shader Import screen step by step, then gives the IKANDY Shader Contract: what a shader can ask IKANDY for, and what IKANDY gives it. Only IGNITE needs an AI key.</p>
+
+<div class="wiki-note">This page describes IKANDY 1.9.6. Lines marked <strong>new in 1.9.6</strong> arrive with that version.</div>
+
+<figure class="si-video" id="video">
+  <figcaption class="si-video-cap">Watch a shader learn to follow the music, in 60 seconds. The captions are in the picture, and there is no sound.</figcaption>
+  <video controls preload="metadata" playsinline width="1920" height="1080" poster="../assets/video/shader-import-60s-poster.jpg" aria-label="Shader Import in 60 seconds: a shader learns to follow the music">
+    <source src="../assets/video/shader-import-60s.mp4" type="video/mp4">
+    <p>Your browser cannot play this video here. <a href="../assets/video/shader-import-60s.mp4">Download the 60 second video (MP4, 2.6 MB)</a>.</p>
+  </video>
+  <ol class="si-video-steps">
+    <li>This is a shader: a tiny program that paints with your graphics card.</li>
+    <li>On its own it does not know about music.</li>
+    <li>Ask IKANDY for the bass, in one line.</li>
+    <li>IKANDY hears the sound you chose and hands the shader the bass, the kick and the beat.</li>
+    <li>A shader that reads music from an input: set that input to live audio, then press Load.</li>
+    <li>Give it knobs, and they land on your console, ready to turn.</li>
+    <li>Credit the artist, save, and play it in your show.</li>
+  </ol>
+</figure>
+
+<section id="steps">
+<h2>Bring in a shader, step by step</h2>
+<p class="lead">Open <strong>Create</strong>, then <strong>Shader Import</strong>. The picture plays on the left, with the artist and a plain list of what the shader asks for. The code is on the right, with a tab for each pass and its four inputs. Four steps across the top walk you through a first import: <strong>Bring it in</strong>, <strong>Check it</strong>, <strong>Make it react</strong> and <strong>Save or share</strong>. Press the <strong>?</strong> at the top for a tour that outlines each part of the screen.</p>
+
+<figure class="si-shot">
+  <img class="guide-screenshot" src="../assets/product/ikandy-196-import-screen.png" width="1280" height="720" loading="lazy" alt="The Shader Import screen. Across the top, the four steps: Bring it in, Check it, Make it react, Save or share, then the buttons Paste code, Open file, My Shadertoy and Paste a JSON export. On the left a soft pink glow plays in the preview, with Load, the artist list and the card What this shader asks for, which shows Live audio. On the right the code box with an Image tab and a Pass button, the four inputs for Image, and Make it react with IGNITE, Basic and Set the top of Intensity. Along the bottom: Save, Publish to Workshop, Export file, Start over, and Open from My Scenes.">
+</figure>
+
+<h3>1. Bring it in</h3>
+<p>Paste code, open a file, or drop one anywhere on the window. IKANDY recognizes the format and translates the ones that need it:</p>
+<ul class="include-list">
+<li><strong>Shadertoy</strong> code, or its JSON export (<strong>Paste a JSON export</strong>). A shader with several tabs comes in from its JSON export with its passes; a sound or cubemap pass is skipped.</li>
+<li><strong>ISF</strong> (<code>.fs</code> or <code>.isf</code> with a JSON header). Its INPUTS become knobs.</li>
+<li><strong>GLSL Sandbox</strong>, <strong>KodeLife</strong> and <strong>Bonzomatic</strong> (new in 1.9.6).</li>
+<li><strong>WGSL</strong>, a WebGPU shader.</li>
+<li>Plain GLSL with <code>void main()</code>, and Book of Shaders style code (<code>u_time</code>, <code>u_resolution</code>).</li>
+</ul>
+<p>Shaders are small text files, so a file over 5 MB is refused. A paste never replaces code you already have in another tab.</p>
+
+<h3>2. Check it</h3>
+<p>Press <strong>Load</strong>, or Ctrl+Enter in the code box, and the shader plays in the preview. The status line under the screen says in plain words what happened, and a compile error gives its message and, when it has one, the line number.</p>
+<ul class="include-list">
+<li><strong>The artist.</strong> IKANDY fills it in when the shader names its maker: a JSON export&rsquo;s author, an ISF CREDIT, or an <code>Author:</code> or <code>Artist:</code> line near the top of the code. Nothing is guessed. When no name is found, choose the artist yourself before you share it.</li>
+<li><strong>What this shader asks for.</strong> One row for each thing the shader needs. A green row is something IKANDY supplies. An amber row is something you choose (an image, for example), or something IKANDY cannot give, with what it does instead. A working picture pass can still play; a shader that only makes sound needs one.</li>
+<li><strong>The inputs.</strong> Each pass except Common has four inputs, <code>iChannel0</code> to <code>iChannel3</code>, and each input tile is named by what it shows: live audio, an image, a buffer, its own last frame, a cubemap, or nothing. A supported export can set its inputs for you.</li>
+<li><strong>Pictures for inputs</strong> (new in 1.9.6). Pick a different image on each image tile, or choose six matching square pictures on a cube tile. <strong>Pick shared image</strong> sets one picture that any image input without its own uses. A picture follows the repeat and filter the shader asked for, and that is saved with the scene.</li>
+<li><strong>An amber tile</strong> means the code reads an input that nothing draws into. Set it to <strong>Live audio</strong> from its menu, or press <strong>Use live audio</strong> when the tile offers it. Nothing changes until you do; then press Load or Ctrl+Enter.</li>
+</ul>
+
+<h3>3. Make it react</h3>
+<p>A shader written to react moves with the music as soon as it plays. For one that was not, <strong>Make it react</strong> offers two ways, and both appear once a GLSL shader you are allowed to change is playing:</p>
+<ul class="include-list">
+<li><strong>IGNITE</strong> (AI, you review every change first). See <a href="#ignite">IGNITE, beside the picture</a> below.</li>
+<li><strong>Basic</strong> (no AI, one click) adds a gentle brightness lift on the bass and warmth on the treble.</li>
+</ul>
+<p>Under them, <strong>Set the top of Intensity</strong> lets you choose how strongly this scene reacts at the top of the Intensity dial. See <a href="#intensity-top">Set the top of Intensity</a>.</p>
+
+<h3>4. Save or share</h3>
+<ul class="include-list">
+<li><strong>Save.</strong> Set the artist, then Save. The shader lands in <a href="library.html">My Scenes</a>, in <strong>Your Shaders</strong> at the top, still credited to its artist. When you opened a saved scene, Save offers its name, so saving your changes over it is one step; it still asks before it overwrites.</li>
+<li><strong>Your knobs are saved where you left them</strong> (new in 1.9.6), so a scene you share opens with your settings. A color you pick for a shader knob is kept too.</li>
+<li><strong>Publish to Workshop</strong> shares the scene on the <a href="workshop.html">Steam Workshop</a> (publishing is a Pro feature). <strong>Export file</strong> saves it as a file you can share by hand.</li>
+<li>Scenes you share on the Workshop or export to a file carry every saved input picture (new in 1.9.6). A scene that uses them is published as a new Workshop item marked <strong>Requires IKANDY 1.9.6</strong>. Scenes made from a personal photo, and scenes you downloaded, cannot be shared again.</li>
+<li><strong>Open from My Scenes</strong> reopens a saved shader in the editor; the &times; beside it deletes a scene after asking, the same way the library does.</li>
+<li><strong>Start over</strong> (new in 1.9.6), next to Export file, clears the code, the passes, the picture and the knobs so you can begin a new import. It asks first, and your saved scenes are never touched. <strong>Close</strong> keeps the shader running.</li>
+</ul>
+
+<h3>Your own Shadertoy work</h3>
+<p><strong>My Shadertoy</strong> links your Shadertoy account (your own key and a one time ownership check) so you can bring in your own published shaders by their link. Verified imports stay view only as proof that they are yours, and they still react, save and publish. For a shader by someone else, paste it and respect its license: Shadertoy&rsquo;s default license is CC BY-NC-SA 3.0 unless the artist says otherwise, so check it before any commercial use.</p>
+</section>
+
+<section id="ignite">
+<h2>IGNITE, beside the picture</h2>
+<p class="lead">IGNITE is for shaders that were not written to react. Your own AI key reads the code, proposes a small set of changes, and shows you every one before it applies. The cost is what your own key uses, nothing more.</p>
+<ul class="include-list">
+<li>IGNITE&rsquo;s steps open beside the picture, over the code column, so you can watch the scene while you review a change.</li>
+<li>If no AI key is saved, IGNITE asks for it right there: pick your provider, add its key, and IGNITE checks it and carries on. <strong>Cancel</strong> leaves your shader exactly as it was.</li>
+<li>If IGNITE stops because of the key (none saved, the AI notice not accepted, or the provider refused the key), it says so and offers <strong>Set up your AI key</strong>.</li>
+<li><strong>Revert</strong> takes you back to the Apply screen with the same proposals and ticks, so you can try a different mix without asking the model again.</li>
+<li>An optional last step lets you <a href="#intensity-top">set the top of Intensity</a> on the running result.</li>
+</ul>
+<figure class="si-shot">
+  <img class="guide-screenshot" src="../assets/product/ikandy-196-ignite-key.png" width="1280" height="720" loading="lazy" alt="The card IGNITE needs your AI key, open over the Shader Import screen: a provider menu set to Claude (Anthropic), an empty key box, the box to tick to enable AI, and the buttons Save and check and Cancel.">
+</figure>
+
+<h3 id="intensity-top">Set the top of Intensity</h3>
+<p>New in 1.9.6. After you load an imported GLSL or WGSL scene, you can preview it at 11 and choose how strongly it reacts:</p>
+<ul class="include-list">
+<li><strong>Preview at 11</strong> plays the scene at the top of the dial without moving or saving your own dial. Changing the dial or closing the panel ends the preview.</li>
+<li><strong>Maximum response</strong> sets the top of this scene&rsquo;s dial. It shapes the whole dial for this scene, including how hard it is driven and the Motion and Light-Sync it gets.</li>
+<li><strong>Use this setting</strong> keeps your choice, and Save keeps it with the scene. <strong>Keep original response</strong> keeps the full range.</li>
+<li>Off stays Off, and Comfort can cap the preview. This cannot calm motion the shader draws from time alone, and it is not a safety rating. Players on an older IKANDY play the full range.</li>
+</ul>
+</section>
+
+<section id="contract">
+<h2>The contract in one minute</h2>
+<p class="lead">IKANDY has no music player. It listens to the audio source you select (the whole PC, one app, or, with Studio, a microphone or line input) and hands that sound to the shader as numbers it can read. Where another tool says &ldquo;music&rdquo;, IKANDY means the live audio IKANDY hears.</p>
+<div class="si-pre"><code><span class="c">// If your shader already draws a circle with a radius called r,</span>
+<span class="c">// this line makes the circle grow as the bass rises.</span>
+<span class="k">float</span> r = 0.2 + 0.1 * u_bass;</code></div>
+<div class="si-tbl">
+<table>
+<thead><tr><th>A shader can ask for</th><th>What IKANDY gives it</th></tr></thead>
+<tbody>
+<tr><td>The music</td><td>Bands, drums read from the mix, the beat and the shape of the song as named signals (Layer three below).</td></tr>
+<tr><td>Music on an input</td><td>Set an input to <strong>Live audio</strong> and it carries what IKANDY hears in the 512&times;2 format shader sites use: the spectrum at <code>y = 0.25</code>, the waveform at <code>y = 0.75</code>. For example <code>texture(iChannel0, vec2(x, 0.25)).r</code> is the spectrum at <code>x</code> (0 is low, 1 is high). Choose Live audio for that input, then press Load (or Ctrl+Enter). A JSON export that already says &ldquo;music&rdquo; arrives set.</td></tr>
+<tr><td>Other inputs</td><td>Buffer A to D (what that pass drew), its own last frame (for trails and feedback), an image (the picture on that input tile; with none, the shared image, then a gray pattern), or a cubemap (six square faces you pick on that tile, or the built-in cube). Passes run A, B, C, D, then Image: reading an earlier pass gives this frame&rsquo;s result, reading itself or a later pass gives the previous frame.</td></tr>
+<tr><td>The bound image and its depth</td><td>Every tabbed pass can read the bound image with <code>userImg(uv)</code> (black until an image is bound). IKANDY works out the image&rsquo;s depth on its own: read <code>userDepth(uv)</code> only when <code>u_userDepthOn</code> says it is ready, because depth can be pending or unavailable.</td></tr>
+<tr><td>Knobs</td><td>Up to 12 of its own on the console, from one comment block (Layer two) or an ISF shader&rsquo;s INPUTS.</td></tr>
+<tr><td>Credit</td><td>The artist field. Check it before you save. A saved shader keeps its credit in My Scenes; the Artists shelf lists credited Workshop downloads and the credited scenes IKANDY ships. A JSON export carries its author when it has one; a pasted shader&rsquo;s <code>Author:</code> or <code>Artist:</code> line in its first five lines fills an empty field; ISF reads its CREDIT. New in 1.9.6: GLSL Sandbox, KodeLife and Bonzomatic files are read for <code>Author:</code>, <code>Artist:</code>, <code>Created by</code> or <code>@author</code> in their first header comment lines. Nothing is guessed: no name found means no name.</td></tr>
+<tr><td>Its last frame</td><td>A buffer that reads itself gets its last frame; WGSL reads <code>prevFrame</code>. New in 1.9.6: GLSL Sandbox <code>backbuffer</code>, KodeLife <code>prevFrame</code> and Bonzomatic <code>texPreviousFrame</code> become a buffer reading itself, and ISF <code>PERSISTENT</code> passes keep their contents when they name a target.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Formats in detail</h3>
+<div class="si-tbl">
+<table>
+<thead><tr><th>Format</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td>Shadertoy code (<code>mainImage</code>)</td><td>A paste goes into the current tab; a dropped file goes into Image.</td></tr>
+<tr><td>Shadertoy JSON export</td><td>Its Common, Buffer A to D and Image passes and their input settings come in. A fifth buffer, a Sound pass and a Cubemap pass are skipped; mipmap filtering becomes linear and vflip is not applied.</td></tr>
+<tr><td>Plain GLSL with <code>void main()</code></td><td>Accepted, with a few repairs for common web tutorial styles.</td></tr>
+<tr><td>ISF (<code>.fs</code> or <code>.isf</code>)</td><td>Translated; INPUTS become knobs.</td></tr>
+<tr><td>Book of Shaders style</td><td>Its names (<code>u_time</code>, <code>u_resolution</code>) are mapped.</td></tr>
+<tr><td>WGSL</td><td>Runs on WebGPU.</td></tr>
+<tr><td>GLSL Sandbox (new in 1.9.6)</td><td>Translated; <code>time</code>, <code>mouse</code>, <code>resolution</code> and <code>backbuffer</code> are mapped.</td></tr>
+<tr><td>KodeLife (new in 1.9.6)</td><td>Translated; its <code>vec3 spectrum</code> becomes IKANDY&rsquo;s smoothed bass, mid and treble; image inputs read the one bound image.</td></tr>
+<tr><td>Bonzomatic (new in 1.9.6)</td><td>Translated; <code>texFFT</code> reads the live spectrum; <code>texNoise</code> and <code>texChecker</code> are drawn by IKANDY; other image inputs read the one bound image.</td></tr>
+</tbody>
+</table>
+</div>
+<p>A GLSL Sandbox, KodeLife or Bonzomatic shader loads, saves and plays like any other imported shader. Pasting one steps aside when other editor tabs already hold code.</p>
+
+<h3>If an input is missing</h3>
+<p>Some shaders ask for things IKANDY does not have. Many missing inputs get a substitute, a working picture pass can still play, and the &ldquo;What this shader asks for&rdquo; card says in plain words what IKANDY did instead:</p>
+<ul class="include-list">
+<li><strong>A microphone, or music from a SoundCloud link:</strong> that input carries the audio source you selected in IKANDY. The shader cannot pick a device; with Studio you can select an input as IKANDY&rsquo;s source.</li>
+<li><strong>A webcam or a video:</strong> that input stays dark. <strong>A keyboard:</strong> the shader runs as if no key is pressed. <strong>A 3D texture</strong>, or an input type IKANDY does not know: that input stays dark.</li>
+<li><strong>A buffer that did not come with the shader:</strong> that input stays dark.</li>
+<li><strong>A picture from its website</strong> (rocks, noise or photos from a shader site) does not come with the shader: a gray pattern stands in until you pick your own image for that input.</li>
+<li><strong>A picture of the surroundings</strong> (a cubemap): choose six faces on that input, or use the built-in cube.</li>
+<li><strong>Its own sound track</strong> (a sound pass) is skipped, and the picture listens to what IKANDY hears instead. A shader that only makes sound needs a picture pass to play. A sound or VR part beside a working picture is ignored, and the picture plays.</li>
+<li><strong>ISF audio inputs:</strong> an <code>audio</code> input reads the waveform of what IKANDY hears; an <code>audioFFT</code> input reads the strength of each frequency.</li>
+<li><strong>Numbers another tool sets</strong> (a MIDI knob, for example) stay at 0. A name from another tool means nothing to IKANDY: declared as a number by the shader it stays 0, and used without being declared it stops the shader compiling.</li>
+<li>New in 1.9.6: Bonzomatic&rsquo;s motion that builds with the music (<code>texFFTIntegrated</code>) is replaced by steady time, and <code>texFFTSmoothed</code> reads the same live spectrum as <code>texFFT</code>. KodeLife&rsquo;s split <code>spectrum</code> reads IKANDY&rsquo;s bass, mid and treble. A KodeLife texture parameter reads the bound image, not the spectrum. Where KodeLife expects a model&rsquo;s surface, IKANDY draws one flat full screen surface.</li>
+</ul>
+
+<h3>What IKANDY refuses, and why</h3>
+<p>A refusal leaves the picture as it was, and the reason shows in the status line.</p>
+<ul class="include-list">
+<li><strong>A file over 5 MB, a file type IKANDY does not import, or a pass over 512 KB of code</strong> (counted with its Common tab): IKANDY&rsquo;s limits. A JSON export that does not read, or has no passes, has nothing to import.</li>
+<li><strong>A vertex shader</strong> (it positions the corners of shapes) <strong>or per-vertex data IKANDY cannot supply:</strong> IKANDY imports fragment shaders, the part that colors each pixel. A simple pass-through and screen position coordinates are fine.</li>
+<li><strong>File links or network includes, an obvious endless loop, a shader that is only sound or VR, or GLSL compute features:</strong> a shader cannot reach files or the network, must finish each frame, and must draw a picture.</li>
+<li><strong>An empty Image tab</strong>, or Common and a pass both defining an entry point: the Image pass is the picture.</li>
+<li><strong>A paste that looks like both GLSL and WGSL:</strong> it has to pick one. A paste with no clear markers is treated as GLSL.</li>
+<li><strong>A compile error:</strong> the status gives the compiler&rsquo;s message and a line number when it has one, and Fix with AI can offer a repair you review.</li>
+<li><strong>WGSL:</strong> a declaration that uses a name IKANDY keeps for its own audio.</li>
+<li><strong>Too many textures in one pass</strong> for your graphics card.</li>
+<li><strong>A shader too heavy to run</strong> (about a second or more per frame on your PC) <strong>or one that draws a single, unchanging color.</strong> A slower shader that still runs (over about 33 ms a frame) only gets a warning.</li>
+<li><strong>Translations that cannot be faithful:</strong> KodeLife <code>prevPass</code> (it reads another pass of a project; copy a single-pass shader), a 1D texture other than Bonzomatic&rsquo;s FFT textures, and ISF files with a broken header, no <code>main</code>, an image or buffer name they never declared, or more channels or target buffers than a pass can have.</li>
+</ul>
+
+<h3>Safety</h3>
+<p>A shader is compiled by your graphics card&rsquo;s driver and can read only what IKANDY gives it. It has no way to open files or reach the internet. ISF headers, JSON exports and the knob block are read as data, never run. IKANDY checks new imports for flashing: a shader that flashes plays as made and is marked INTENSE. The check informs, it never blocks.</p>
+</section>
 
 <section>
 <h2>Layer one: the knobs you already have</h2>
 <p class="lead">Open the Console. These act on whatever is on screen right now, imported shaders included, with no editing and no reload.</p>
 
+<figure class="si-shot">
+  <img class="guide-screenshot" src="../assets/product/ikandy-196-console.png" width="1280" height="720" loading="lazy" alt="The Full console on a new profile: Intensity at 8.0, Speed 1.0, the Audio FX knobs Bass, Mid and Treble at 0.5 and Response at 0.30, and in the Reactivity section Light-Sync at 75 percent and FX Pulse at 50 percent beside the MOTION button.">
+</figure>
+
 <div class="si-knobs">
-  <div><div class="nm">Bass</div><div class="rg">0 to 2 &middot; starts at 1</div><div class="ds">A color knob: warms the body of the picture. It never changes what your shader hears or how it moves.</div></div>
-  <div><div class="nm">Mid</div><div class="rg">0 to 2 &middot; starts at 1</div><div class="ds">A color knob: shifts the picture&rsquo;s colors like oil on water.</div></div>
-  <div><div class="nm">Treble</div><div class="rg">0 to 2 &middot; starts at 1</div><div class="ds">A color knob: lights the edges.</div></div>
-  <div><div class="nm">Smooth</div><div class="rg">0.30 to 0.98 &middot; starts at 0.30</div><div class="ds">Higher glides, lower twitches. One global analyser setting.</div></div>
-  <div><div class="nm">Intensity</div><div class="rg">1 to 11 &middot; starts at 8</div><div class="ds">The big fader. Multiplies all three bands your shader reads.</div></div>
-  <div><div class="nm">Speed</div><div class="rg">0.1 to 2 &middot; starts at 1</div><div class="ds">Scales the scene clock for imported GLSL. Never touches the music.</div></div>
+  <div><div class="nm">Bass</div><div class="rg">0 to 2 &middot; a new profile starts at 0.5</div><div class="ds">Scales the bass your shader hears: 0 holds it at rest and mutes its part of the spectrum, 1 follows the measured band, 2 doubles its movement up to the limit. With Comfort on, its effect stops at 1.</div></div>
+  <div><div class="nm">Mid</div><div class="rg">0 to 2 &middot; a new profile starts at 0.5</div><div class="ds">The same for the middle band.</div></div>
+  <div><div class="nm">Treble</div><div class="rg">0 to 2 &middot; a new profile starts at 0.5</div><div class="ds">The same for the high band.</div></div>
+  <div><div class="nm">Response</div><div class="rg">0.30 to 0.98 &middot; starts at 0.30</div><div class="ds">How the picture follows the music, from snappy to flowing.</div></div>
+  <div><div class="nm">Intensity</div><div class="rg">1 to 11 &middot; starts at 8</div><div class="ds">The big fader for all audio response.</div></div>
+  <div><div class="nm">Speed</div><div class="rg">0.1 to 2 &middot; starts at 1</div><div class="ds">Sets the scene&rsquo;s pace. Never touches the music.</div></div>
 </div>
 
-<p>Only one of them scales what your shader hears, and that is the part most people miss:</p>
-
-<div class="si-formula"><span class="lbl">What your shader actually receives</span>
-u_bass = rawBass &times; Intensity (0 to 2)</div>
-
-<p>The Intensity fader reads 1 to 11 on screen but drives 0 to 2 underneath: <strong>display 6 is 1.0&times;</strong>, <strong>display 11 is 2.0&times;</strong>, and the default <strong>display 8 is 1.4&times;</strong>. A factory-fresh IKANDY is already feeding your shader 1.4 times what it was written for.</p>
-
-<ul class="include-list">
-<li><strong>Want more?</strong> Intensity at 11 gives you 2&times; the raw band, about 1.4 times the default. That is the ceiling from the Console alone.</li>
-<li><strong>Want it dead still?</strong> Intensity at 1 sends every band to exactly zero. That is deliberate: it is the defeat switch, not a low setting.</li>
-<li>Every console knob is one setting for every scene and every engine. Bass, Mid and Treble color the finished picture; they never move your shader or change what it hears.</li>
-</ul>
+<p>The bands your shader reads already include Intensity, so never multiply them by it again. Intensity is not a straight multiplier: at 1 the audio response is off; up to the middle (6) it rises gently; above 6 the extra drive comes in on hits. At 1 the bands are exactly 0, and the scene clock keeps moving at any setting.</p>
 
 <h3>The Reactivity section</h3>
-<p>All three of its knobs act on an imported shader, and <strong>MOTION</strong> beside them opens the <a href="motion.html">Motion window</a> (Pro and Studio):</p>
 <ul class="include-list">
-<li><strong>Light-Sync</strong> (starts at 75%) lets the beat drive brightness and glow in the post chain.</li>
-<li><strong>FX Pulse</strong> (starts at 50%) lets hits pump the bloom, chromatic aberration and vignette for a moment.</li>
-<li><strong>Motion Warp</strong> starts at 2.0&times;: the song&rsquo;s sections set your shader&rsquo;s own pace, quicker in a drop and slower in a breakdown, never faster on each bass note. 0 is off. See <a href="#motion">Color, zoom, and the motion rule</a>.</li>
+<li><strong>Light-Sync</strong> (75% on a new profile) lets the beat drive brightness and glow in the finished picture.</li>
+<li><strong>FX Pulse</strong> (50% on a new profile) lets hits pump the bloom, color fringe and vignette for a moment.</li>
+<li><strong>MOTION</strong> opens the <a href="motion.html">Motion window</a>: turn moves on the finished picture on or off. Pro and Studio can also edit them.</li>
 </ul>
 </section>
 
 <section>
 <h2>Layer two: your own knobs, one comment block</h2>
-<p class="lead">Put a single line comment in your pasted source and IKANDY builds you real knobs in the Console's SCENE section: sliders, toggles, dropdowns, a proper color picker. They persist with the scene and come back when it reloads.</p>
+<p class="lead">Put a single comment block in your shader and IKANDY builds you real knobs in the Console&rsquo;s SCENE section: sliders, steps, toggles, menus and a color picker. They save with the scene.</p>
 
 <div class="si-pre"><code><span class="c">// ikandy-controls: [</span>
 <span class="c">//   {"id":"glow", "label":"Glow", "type":"float", "range":[0,2], "default":0.8, "mapsTo":"u_glow"},</span>
-<span class="c">//   {"id":"tint", "label":"Tint", "type":"color", "default":"#66ccff",          "mapsTo":"u_tint"},</span>
-<span class="c">//   {"id":"spin", "label":"Spin", "type":"bool",  "default":true,               "mapsTo":"u_spin"}</span>
+<span class="c">//   {"id":"tint", "label":"Tint", "type":"color", "default":"#66ccff",          "mapsTo":"u_tint"}</span>
 <span class="c">// ]</span>
-
-void mainImage(out vec4 fragColor, in vec2 fragCoord) {
-    vec2 uv = fragCoord / iResolution.xy;
-    vec3 col = <span class="k">u_tint</span> * smoothstep(0.8, 0.0, length(uv - 0.5));
-    col *= 1.0 + <span class="k">u_glow</span> * u_bassS;          <span class="c">// your knob, times the music</span>
-    fragColor = vec4(col, 1.0);
+<span class="k">void</span> mainImage(<span class="k">out vec4</span> fragColor, <span class="k">in vec2</span> fragCoord) {
+  <span class="k">vec2</span> uv = fragCoord / iResolution.xy;
+  <span class="k">vec3</span> col = u_tint * (1.0 - smoothstep(0.0, 0.8, length(uv - 0.5)));
+  col *= 1.0 + u_glow * u_bassS;   <span class="c">// your knob, times the music</span>
+  fragColor = <span class="k">vec4</span>(col, 1.0);
 }</code></div>
-
-<p>Put it anywhere in the pasted source. On a multipass shader it goes in the <strong>Common</strong> tab, or the top of <strong>Image</strong> if you have no Common tab, and every pass can read the uniform.</p>
-
-<h3>Four rules that will bite you</h3>
-<ul class="include-list">
-<li><strong>Do not declare the uniform yourself.</strong> IKANDY writes <code>uniform float u_glow;</code> for you. Adding your own is a redefinition error, and you get a message telling you to delete the line.</li>
-<li><strong>Read it or lose it.</strong> A control that is declared but never actually read in the code is dropped, and the Load status names it. No dead knobs. Reading it inside a comment does not count, because comments are stripped before the check.</li>
-<li><strong>One block per shader.</strong> A second block is an error, not a merge.</li>
-<li><strong>A malformed block stops the Load</strong> and tells you the block line and the source line. It never quietly gives you zero knobs.</li>
-</ul>
+<p>That gives a tint and a glow knob. The block is a JSON array on line comments: start it on the <code>// ikandy-controls:</code> line and continue it on lines that each start with <code>//</code> until the <code>]</code> closes. Keep it in the Common tab, or in Image if there is no Common tab; every pass can read the knobs. In a WGSL shader, read <code>uc.glow</code> (your <code>mapsTo</code> without the <code>u_</code>).</p>
 
 <h3>Fields</h3>
 <div class="si-tbl">
 <table>
 <thead><tr><th>Field</th><th>Needed</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>mapsTo</code></td><td>yes</td><td>The uniform name: <code>u_</code> plus letters, digits, underscore. Cannot be a built-in like <code>u_bass</code>.</td></tr>
+<tr><td><code>mapsTo</code></td><td>yes</td><td>The uniform name: <code>u_</code> plus letters, digits or underscores. It cannot be one of IKANDY&rsquo;s own names, such as <code>u_bass</code>.</td></tr>
 <tr><td><code>label</code></td><td>should</td><td>The name on the knob.</td></tr>
-<tr><td><code>type</code></td><td>should</td><td><code>float</code> (knob, the default), <code>int</code>, <code>color</code> (picker, arrives as a vec3), <code>bool</code> (toggle), <code>enum</code> (dropdown, needs <code>options</code>).</td></tr>
-<tr><td><code>range</code></td><td>float / int</td><td><code>[min, max]</code></td></tr>
-<tr><td><code>default</code></td><td>should</td><td>Starting value. Colors take <code>"#rrggbb"</code> or <code>[r,g,b]</code> in 0 to 1.</td></tr>
-<tr><td><code>id</code></td><td>should</td><td>Short key used for saving. Defaults to <code>mapsTo</code>.</td></tr>
+<tr><td><code>type</code></td><td>should</td><td><code>float</code> (a knob, the default), <code>int</code> (stepped), <code>color</code> (a picker, read as a vec3), <code>bool</code> (a toggle), <code>enum</code> (a menu, needs <code>options</code>).</td></tr>
+<tr><td><code>range</code></td><td>float and int</td><td><code>[min, max]</code></td></tr>
+<tr><td><code>default</code></td><td>should</td><td>The starting value. Colors take <code>"#rrggbb"</code> or <code>[r,g,b]</code> from 0 to 1.</td></tr>
+<tr><td><code>id</code></td><td>should</td><td>A short key used for saving. It defaults to <code>mapsTo</code>.</td></tr>
 <tr><td><code>options</code></td><td>enum</td><td><code>[{"value":0,"label":"Soft"}, ...]</code></td></tr>
-<tr><td><code>audioDefault</code></td><td>no</td><td>Wires the knob to a band. See below.</td></tr>
+<tr><td><code>audioDefault</code></td><td>no</td><td>Points the knob at a band. See below.</td></tr>
 </tbody>
 </table>
 </div>
 
-<p>Up to 12 controls. Duplicate or reserved <code>mapsTo</code> names are dropped, with the reason logged to the developer console.</p>
-
-<div class="wiki-note">In a WGSL import you read <code>uc.glow</code> inside <code>fs_main</code>, which is your <code>mapsTo</code> with the <code>u_</code> prefix removed. Everything else is identical.</div>
-</section>
-
-<section>
-<h2>Point a knob at a band</h2>
-<p class="lead">This is the direct answer to &ldquo;how do I put the bass on something else?&rdquo; Add <code>audioDefault</code> to any float or int control and that knob is modulated by the band every frame, without touching your shader code.</p>
-
-<div class="si-pre"><code><span class="c">// ikandy-controls: [</span>
-<span class="c">//   {"id":"glow", "label":"Glow", "type":"float", "range":[0,2],   "default":0.8,</span>
-<span class="c">//    "mapsTo":"u_glow", <span class="k">"audioDefault"</span>: {"band":<span class="s">"bass"</span>, "gain":1.5}},</span>
-<span class="c">//</span>
-<span class="c">//   {"id":"hue",  "label":"Hue",  "type":"float", "range":[0,1],   "default":0.2,</span>
-<span class="c">//    "mapsTo":"u_hue",  <span class="k">"audioDefault"</span>: {"band":<span class="s">"treble"</span>, "gain":0.6}}</span>
-<span class="c">// ]</span></code></div>
-
-<div class="si-formula"><span class="lbl">How the value is computed each frame</span>
-value = knob position &times; (1 + band &times; gain)</div>
-
-<p>Bands are <code>bass</code>, <code>mid</code>, <code>treble</code> and <code>volume</code>. Gain is clamped to 0 to 8. The knob you set by hand stays the base, so you keep a manual trim on top of the music.</p>
-
-<p>Bands are for light and color. A knob that moves the picture does not follow a band, whatever you pick: a speed knob keeps the value you set, and a camera, zoom, field of view, distance, scale or size knob gets a short punch on the beat instead, at most 1.5 percent of its value.</p>
-
-<h3>Repointing it live, without editing</h3>
-<p>You can move a control from one band to another while the shader runs:</p>
+<h3>Four rules that will bite you</h3>
 <ul class="include-list">
-<li>Load the shader, then <strong>Save</strong> it.</li>
-<li>Reopen it from the <strong>My Scenes</strong> dropdown with <strong>Open</strong>, in the same panel.</li>
-<li>Every float and int control now shows a small pill under its name: off, bass, mid, treble, volume. Pick one. It applies immediately and is remembered.</li>
+<li><strong>Do not declare the uniform yourself.</strong> IKANDY writes <code>uniform float u_glow;</code> for you; adding your own is refused, with a message telling you to delete the line.</li>
+<li><strong>Read it or lose it.</strong> A knob that is declared but never read is dropped, and the load names it. Reading it inside a comment does not count.</li>
+<li><strong>One block per shader.</strong> Two blocks in the same source are refused.</li>
+<li><strong>A broken block stops the load</strong> and names its line when it can.</li>
 </ul>
-<p>The pill appears only on a shader the panel itself opened, which is why the save-then-open step matters. Loading a fresh paste gives you the knobs but not the pills. One more thing worth knowing: if you later edit the <code>ikandy-controls</code> block in the saved file, the file wins over the remembered pill settings on the next load.</p>
+<p>Up to 12 knobs. An ISF shader&rsquo;s INPUTS become the same knobs: float (a slider), bool (a toggle), long (a menu; a long without VALUES is skipped), color (a color picker; alpha is dropped), point2D (two sliders, X and Y) and event (a toggle). A point2D becomes two numbers, so a shader that uses the point as one <code>vec2</code> may not compile.</p>
+
+<h3>Save keeps your settings</h3>
+<p>New in 1.9.6. When you Save, each knob&rsquo;s current value becomes its saved starting value, so the scene opens the way you left it for anyone you share it with. A player&rsquo;s own changes stay theirs: opening a scene never overwrites a value they set, and an update only moves the knobs they left alone. To change a starting value, open the scene in Shader Import, move the knob (or edit the <code>default</code> in the block and press Load), then Save. A fresh paste or a dropped file starts at the block&rsquo;s own defaults.</p>
+
+<h3>Point a knob at a band</h3>
+<p>Add <code>audioDefault</code> to a number knob and the band moves it every frame, without touching your shader code:</p>
+<div class="si-pre"><code><span class="c">//   {"id":"glow", "label":"Glow", "type":"float", "range":[0,2], "default":0.8,</span>
+<span class="c">//    "mapsTo":"u_glow", <span class="k">"audioDefault"</span>: {"band":<span class="s">"bass"</span>, "gain":1.5}}</span></code></div>
+<div class="si-formula"><span class="lbl">How the value is computed each frame</span>
+value = clamp(knob &times; (1 + band &times; gain), min, max)</div>
+<p>Bands are <code>bass</code>, <code>mid</code>, <code>treble</code> and <code>volume</code>; gain is 0 to 8. A speed knob keeps the value you set by hand. With Comfort on, a camera, zoom or size knob gets a small beat response instead. If you pick a different band for a knob in the app, IKANDY remembers that choice for the scene, and it wins over the source default.</p>
 </section>
 
 <section>
 <h2>Layer three: straight into the source</h2>
-<p class="lead">The fastest loop. The paste box is the editor: type in it and press Ctrl+Enter to recompile. IKANDY declares all of these for you, so just read them.</p>
+<p class="lead">The fastest loop. The code box is the editor: type in it and press Ctrl+Enter to reload. IKANDY declares all of these for you, so just read them.</p>
 
 <div class="si-tbl">
 <table>
 <thead><tr><th>Uniform</th><th>What it carries</th></tr></thead>
 <tbody>
-<tr><td><code>u_bass</code> <code>u_mid</code> <code>u_treble</code></td><td>The three bands, after your Console knobs and Intensity. Fast and spiky.</td></tr>
-<tr><td><code>u_bassS</code> <code>u_midS</code> <code>u_trebS</code></td><td>The same bands, envelope-smoothed. Use these for anything that should glide.</td></tr>
-<tr><td><code>u_kickTight</code></td><td>The kick drum transient, 50 to 110 Hz. The structural pulse.</td></tr>
-<tr><td><code>u_snare</code></td><td>Backbeat body and crack. Good for color and saturation flares.</td></tr>
-<tr><td><code>u_hihat</code></td><td>6 to 16 kHz tick. Fast, fine sparkle.</td></tr>
+<tr><td><code>u_bass</code> <code>u_mid</code> <code>u_treble</code></td><td>The three bands, after the Console knobs and Intensity. Fast.</td></tr>
+<tr><td><code>u_bassS</code> <code>u_midS</code> <code>u_trebS</code></td><td>The same bands, smoothed. Use these for anything that should glide.</td></tr>
+<tr><td><code>u_bassEased</code> <code>u_midEased</code> <code>u_trebleEased</code></td><td>The same bands, eased another way (gentler than the raw bands).</td></tr>
+<tr><td><code>u_level</code> <code>u_rms</code></td><td>The overall level of the bands you receive: their mean and their RMS.</td></tr>
+<tr><td><code>u_kickTight</code></td><td>The kick drum, read from 50 to 110 Hz. The main pulse.</td></tr>
+<tr><td><code>u_snare</code></td><td>The snare, the backbeat. Good for color flares.</td></tr>
+<tr><td><code>u_hihat</code></td><td>The 6 to 16 kHz tick. Fine sparkle.</td></tr>
 <tr><td><code>u_subBass</code></td><td>20 to 60 Hz rumble. Slow glow and depth.</td></tr>
 <tr><td><code>u_air</code></td><td>16 to 22 kHz sheen. Slow shimmer.</td></tr>
-<tr><td><code>u_bassHit</code> <code>u_midHit</code> <code>u_trebHit</code></td><td>Raw onset envelopes per band.</td></tr>
-<tr><td><code>u_buildup</code> <code>u_peak</code> <code>u_calm</code> <code>u_release</code> <code>u_sustain</code> <code>u_arc</code></td><td>Song shape. These rise and fall over seconds, not beats. Stage the drop with them.</td></tr>
-<tr><td><code>u_beat</code> <code>u_beatPhase</code> <code>u_barPhase</code> <code>u_bpm</code></td><td>The live beat clock.</td></tr>
-<tr><td><code>u_mcImpact</code> <code>u_mcDrop</code> <code>u_mcRecoil</code> <code>u_mcFollow</code> <code>u_mcTurn</code> and more</td><td>The Motion Conductor: twenty channels, from hits on the predicted beat to builds and drops. Movement belongs on the small recoil, follow and turn channels; the rest drive light and staging.</td></tr>
-<tr><td><code>u_drive</code></td><td>The Intensity fader itself, 0 to 2. Multiply your reactivity by it so your shader goes fully still at zero.</td></tr>
-<tr><td><code>u_volume</code> <code>u_intensity</code></td><td>Overall loudness. <code>u_volume</code> is the RMS of the bands, <code>u_intensity</code> is their mean.</td></tr>
-<tr><td><code>spectrumAt(x)</code> <code>waveformAt(x)</code></td><td>Helper functions. Sample the full spectrum or waveform; <code>x</code> and the result are both 0 to 1.</td></tr>
+<tr><td><code>u_bassHit</code> <code>u_midHit</code> <code>u_trebHit</code></td><td>A spike at the start of each new sound in that band.</td></tr>
+<tr><td><code>u_buildup</code> <code>u_peak</code> <code>u_calm</code> <code>u_sustain</code></td><td>The shape of the song: climbing to a drop, the drop, the breakdown, how big this part is. These move over seconds, not beats.</td></tr>
+<tr><td><code>u_arc</code> <code>u_release</code></td><td>Building or releasing (minus 1 to 1), and a brief crack on the drop.</td></tr>
+<tr><td><code>u_beat</code> <code>u_beatPhase</code> <code>u_barPhase</code> <code>u_bpm</code></td><td>The live beat clock: a pulse on each beat, where you are inside the beat and the bar, and the tempo.</td></tr>
+<tr><td><code>u_mcImpact</code> <code>u_mcRecoil</code> <code>u_mcFollow</code> <code>u_mcTurn</code> and more</td><td>The Motion Conductor: twenty channels from hits on the beat to builds and drops.</td></tr>
+<tr><td><code>u_downbeat</code> <code>u_dropExpected</code> <code>u_dropConfirmed</code> <code>u_phrase8Phase</code> and more</td><td>The Musical Director: bars, 8, 16 and 32 bar phrases, section changes and drops, each with a confidence.</td></tr>
+<tr><td><code>u_drive</code></td><td>The effective drive Intensity sets, 0 to 2, for parts of your shader that do not read audio. The bands already include it.</td></tr>
+<tr><td><code>u_volume</code></td><td>Older overall loudness. <code>u_level</code> and <code>u_rms</code> are the better reads.</td></tr>
 </tbody>
 </table>
 </div>
 
-<p><strong>Shadertoy shaders work unchanged.</strong> Every <code>iChannel</code> resolves to IKANDY's live audio in the exact 512&times;2 texture format Shadertoy uses: FFT on one row, waveform on the other. A shader that already samples a music channel reacts the moment it loads, with nothing to press. <code>iResolution</code>, <code>iMouse</code>, <code>iDate</code>, <code>iFrame</code> and the rest are wired too. Shadertoy library textures do not travel with an export, so bind your own image or the shader renders without them.</p>
+<p>The kick, snare, hi-hat, sub and air signals come from frequency bands of the whole mix, not separate instrument tracks. A WGSL shader reads the same signals as fields (<code>u.bass</code>, <code>u.kickTight</code>, <code>u.level</code> and so on), plus <code>spectrumAt(x)</code> and <code>waveformAt(x)</code>, which read the whole spectrum and waveform from 0 to 1. A tabbed GLSL shader reads them from an input set to Live audio instead.</p>
 
-<div class="wiki-note"><strong>The one real craft rule.</strong> Give each instrument its own job: kick drives one thing, snare another, hats another. That separation is the difference between a shader that pumps and a shader that just brightens all over. Driving everything from <code>u_bass</code> is the most common reason an import looks flat.</div>
+<p><strong>Shader-site code works.</strong> A tabbed shader gets <code>iTime</code>, <code>iResolution</code>, <code>iMouse</code> (dragging is approximate), <code>iFrame</code>, <code>iTimeDelta</code>, <code>iFrameRate</code>, <code>iDate</code>, and <code>iChannelResolution</code> and <code>iChannelTime</code> for its four inputs. <code>iSampleRate</code> is a fixed 44100, for compatibility only.</p>
+
+<div class="wiki-note"><strong>The one real craft rule.</strong> Give each instrument its own job: kick drives one thing, snare another, hats another. That separation is the difference between a shader that pumps and a shader that just brightens all over.</div>
 </section>
 
 <section id="motion">
-<h2>Color, zoom, and the motion rule</h2>
-<p class="lead">Color, brightness, glow, sparkle, saturation and contrast are open season. Drive any of it from any signal, as hard as you like.</p>
-<p>Zoom, camera and whole-frame motion are different. Your hand-written shader can do it, because a fresh paste renders exactly as written and nothing rewrites your code. IKANDY&rsquo;s own tools keep music-driven movement small and on the beat, and that is a decision rather than an oversight:</p>
-<ul class="include-list">
-<li><strong>Motion on the beat</strong> lives in the <a href="motion.html">Motion window</a>: Swell, Bounce, Punch, Drift and Speaker move the finished picture on every scene, imports included, within set limits, and Intensity 0 stops them. Swell on the hit and a slow Drift are on from the start on every plan; the Motion window is Pro and Studio.</li>
-<li><strong>Motion Warp</strong> on the Console ships at 2.0&times; and only changes your shader&rsquo;s clock speed, following the song&rsquo;s sections, never each bass note.</li>
-<li>The <strong>Basic</strong> button injects brightness, warmth and glow only. It used to warp time; that was removed.</li>
-<li><strong>IGNITE</strong>, the AI path for imports, never ties a band level to camera, zoom or geometry.</li>
-<li><strong>AI Create</strong> may use only the Motion Conductor&rsquo;s small, capped moves (a short recoil, follow or turn on a hit), and every scene it makes is checked for that before it is accepted.</li>
-</ul>
-<p>The reason is motion comfort. Repetitive whole-field movement in roughly the 0.08 to 0.5 Hz band is what makes people queasy, and music sitting at 100 to 140 BPM puts a bass-driven zoom uncomfortably close to it. Drift, on from the start, already gives the picture a slow glide and zoom that follows the song. If you want more breathing zoom, write it yourself, keep the amplitude small, and watch it on a big screen for a few minutes before you put it in front of a room.</p>
+<h2>Color, motion, and Comfort</h2>
+<p class="lead">Color, brightness, glow, sparkle, saturation and contrast: drive any of it from any signal.</p>
+<p>Your hand-written shader renders exactly as written, motion included. The Motion window adds effects to supported pictures, imports included; Intensity at 1 stops those added effects and Comfort switches them off. Movement written into the shader itself can continue. Drive light, color and glow with audio, and keep the camera and the overall shape steady: fast whole screen motion is uncomfortable to watch. If you write a breathing zoom yourself, keep it gentle and watch it on a big screen for a few minutes before you put it in front of a room.</p>
 </section>
 
 <section>
 <h2>Two things people ask</h2>
 <h3>Does an AI key change any of this?</h3>
-<p>No. Every layer above is free of provider cost and works offline. A key buys three things: <strong>IGNITE</strong>, which reads a non-reactive shader and proposes audio bindings for you to review before anything applies; <strong>Tune</strong>, which looks at the running frame and balances the gains; and <strong>AI Create</strong>, which writes whole scenes from a prompt. If you already write your own reactivity, a key mostly buys you the gain-balancing pass. See <a href="ai-generation.html">AI scene generation</a>.</p>
+<p>No. Everything above except IGNITE works without a key and offline. A key adds <strong>IGNITE</strong>, which reads a shader that does not react and proposes changes for you to review before anything applies; <strong>Fix with AI</strong>, which can offer a repair for a compile error; and <strong>AI Create</strong>, which writes whole scenes from a prompt. The cost is what your own provider charges. See <a href="ai-generation.html">AI scene generation</a>.</p>
 
 <h3>Can I build .milk presets in IKANDY?</h3>
-<p>Not today. IKANDY reads them very well: drop a folder of <code>.milk</code> files and they convert in the app, get security-screened, and land in rotation, tested with ten thousand presets at once. But nothing in the app writes a <code>.milk</code> file, so authoring still needs MilkDrop itself or a preset editor. See <a href="visualizers.html">Visualizers + presets</a>.</p>
+<p>Not today. IKANDY reads them: choose Import Preset Folder and IKANDY converts the supported files and checks them before adding eligible presets to the library. But nothing in the app writes a <code>.milk</code> file, so authoring still needs MilkDrop itself or a preset editor. See <a href="visualizers.html">Visualizers + presets</a>.</p>
 
-<div class="wiki-note">Shader import ships in the Pro tier, alongside the AI shader studio. See <a href="../pricing/index.html">pricing</a>; the Steam page is authoritative. Accurate as of IKANDY 1.7.</div>
+<div class="wiki-note">Shader import ships in the Pro tier, alongside the AI shader studio. See <a href="../pricing/index.html">pricing</a>; the Steam page is authoritative. Accurate as of IKANDY 1.9.6. This page teaches Shader Contract 3.</div>
 </section>
 
   <div class="pn"><a href="remote-control.html" style="--hue:#d24dff"><span class="lbl">&larr; Previous</span><span class="ttl" style="display:block">MIDI, phone remote, gamepad</span></a><a class="nxt" href="ai-generation.html" style="--hue:#33e0ff"><span class="lbl">Next &rarr;</span><span class="ttl" style="display:block">AI scene generation</span></a></div>
@@ -285,6 +424,7 @@ value = knob position &times; (1 + band &times; gain)</div>
           <li><a href="../guide.html">User guide</a></li>
           <li><a href="../pricing/index.html">Pricing</a></li>
           <li><a href="../artists.html">Artist program</a></li>
+          <li><a href="../arcade/index.html">Arcade</a></li>
         </ul>
       </div>
       <div>
