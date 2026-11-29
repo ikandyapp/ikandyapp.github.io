@@ -152,8 +152,8 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 <li><strong>The artist.</strong> IKANDY fills it in when the shader names its maker: a JSON export&rsquo;s author, an ISF CREDIT, or an <code>Author:</code> or <code>Artist:</code> line near the top of the code. Nothing is guessed. When no name is found, choose the artist yourself before you share it.</li>
 <li><strong>What this shader asks for.</strong> One row for each thing the shader needs. A green row is something IKANDY supplies. An amber row is something you choose (an image, for example), or something IKANDY cannot give, with what it does instead. A working picture pass can still play; a shader that only makes sound needs one.</li>
 <li><strong>The inputs.</strong> Each pass except Common has four inputs, <code>iChannel0</code> to <code>iChannel3</code>, and each input tile is named by what it shows: live audio, an image, a buffer, its own last frame, a cubemap, or nothing. A supported export can set its inputs for you.</li>
-<li><strong>Pictures for inputs</strong> (new in 1.9.6). Pick a different image on each image tile, or choose six matching square pictures on a cube tile. <strong>Pick shared image</strong> sets one picture that any image input without its own uses. A picture follows the repeat and filter the shader asked for. A picture you pick yourself repeats at its edges, as on Shadertoy, instead of smearing its last row of pixels.</li>
-<li><strong>Edges and Pixels</strong> (new in 1.9.6). The gear on each input tile has two menus: <strong>Edges</strong> (Stop, Repeat, Mirror) sets what the shader sees past the edge of the picture, and <strong>Pixels</strong> (Smooth, Sharp) sets whether it blends between pixels or keeps them crisp. They work for a picture you picked and for buffer inputs, and they are saved with the scene.</li>
+<li><strong>Pictures for inputs</strong> (new in 1.9.6). Pick a different image on each image tile, or choose six matching square pictures on a cube tile. <strong>Pick shared image</strong> sets one picture that any image input without its own uses. A picture follows the repeat and filter the shader asked for. On a fresh pasted shader, the first picture you pick for an input repeats at its edges, as on Shadertoy.</li>
+<li><strong>Edges and Pixels</strong> (new in 1.9.6). The gear on an input you can edit has two menus: <strong>Edges</strong> (Stop, Repeat, Mirror) sets what the shader sees past the edge of the picture, and <strong>Pixels</strong> (Smooth, Sharp) sets whether it blends between pixels or keeps them crisp. They work for pictures and for buffers, and a change applies while the preview keeps playing. That is saved with the scene.</li>
 <li><strong>An amber tile</strong> means the code reads an input that nothing draws into. Set it to <strong>Live audio</strong> from its menu, or press <strong>Use live audio</strong> when the tile offers it. Nothing changes until you do; then press Load or Ctrl+Enter.</li>
 </ul>
 
@@ -163,11 +163,11 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 <li><strong>IGNITE</strong> (AI, you review every change first). See <a href="#ignite">IGNITE, beside the picture</a> below.</li>
 <li><strong>Basic</strong> (no AI, one click) adds a gentle brightness lift on the bass and warmth on the treble.</li>
 </ul>
-<p>Under them, <strong>Set the top of Intensity</strong> lets you choose how strongly this scene reacts at the top of the Intensity dial. See <a href="#intensity-top">Set the top of Intensity</a>.</p>
+<p>Under them, the <strong>Set the top of Intensity</strong> card lets you choose how strongly this scene reacts at the top of the Intensity dial: press Preview at 11, then pull the slider down until the scene reacts the way you like. See <a href="#intensity-top">Set the top of Intensity</a>.</p>
 
 <h3>4. Save or share</h3>
 <ul class="include-list">
-<li><strong>Save.</strong> Set the artist, then Save. The shader lands in <a href="library.html">My Scenes</a>, in <strong>Your Shaders</strong> at the top, still credited to its artist, and it stays there on your PC, marked <strong>MINE</strong>. When you opened a saved scene, Save offers its name, so saving your changes over it is one step; it still asks before it overwrites.</li>
+<li><strong>Save.</strong> Set the artist, then Save. The shader lands in <a href="library.html">My Scenes</a>, in <strong>Your Shaders</strong> at the top, still credited to its artist, and it stays there on your PC. When you opened a saved scene, Save offers its name, so saving your changes over it is one step; it still asks before it overwrites.</li>
 <li><strong>A missing picture</strong> does not stop a saved scene from opening. If one of its picture files was deleted, the scene opens without that picture and says so; open it in Shader Import to choose the picture again.</li>
 <li><strong>Your knobs are saved where you left them</strong> (new in 1.9.6), so a scene you share opens with your settings. A color you pick for a shader knob is kept too.</li>
 <li><strong>Publish to Workshop</strong> shares the scene on the <a href="workshop.html">Steam Workshop</a> (publishing is a Pro feature). <strong>Export file</strong> saves it as a file you can share by hand.</li>
@@ -177,8 +177,8 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 </ul>
 
 <h3>Sharing on the Workshop</h3>
-<p>Made something you like? Publish it. Publishing is how work reaches the <strong>Artists</strong> shelf: everyone who downloads your scene finds it under Artists, filed under the artist you credited, or under your publishing name when the work is your own. Your own copy stays in My Scenes, marked MINE. Downloading and publishing are part of Pro; browsing the Workshop is open to everyone.</p>
-<p>Share what is yours to share: work you made yourself, with or without AI help, work its author released as CC0, and work whose license allows sharing with credit. Name the original artist in the <strong>BY</strong> box, keep any license line that is in the code, and never put another artist&rsquo;s name on your own work. If you are not sure you may share something, enjoy it on your own PC and leave it unpublished.</p>
+<p>Made something you like? Publish it. Publishing is how a shader reaches the <strong>Artists</strong> shelf: everyone who downloads it finds it under Artists, filed under the artist it names. Your own copy stays in My Scenes. Downloading and publishing are part of Pro; browsing the Workshop is open to everyone.</p>
+<p>Share a scene when you have permission to distribute its code and every included picture on the Workshop: work you made yourself, with or without AI help, work its author released as CC0, or work whose license allows it. Follow the license terms, credit the artist in the <strong>BY</strong> box, and never put another artist&rsquo;s name on your own work. If you are not sure you may share something, enjoy it on your own PC and leave it unpublished.</p>
 
 <h3>Your own Shadertoy work</h3>
 <p><strong>My Shadertoy</strong> links your Shadertoy account (your own key and a one time ownership check) so you can bring in your own published shaders by their link. Verified imports stay view only as proof that they are yours, and they still react, save and publish. For a shader by someone else, paste it and respect its license: Shadertoy&rsquo;s default license is CC BY-NC-SA 3.0 unless the artist says otherwise, so check it before any commercial use.</p>
@@ -192,14 +192,14 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 <li>If no AI key is saved, IGNITE asks for it right there: pick your provider, add its key, and IGNITE checks it and carries on. <strong>Cancel</strong> leaves your shader exactly as it was.</li>
 <li>If IGNITE stops because of the key (none saved, the AI notice not accepted, or the provider refused the key), it says so and offers <strong>Set up your AI key</strong>.</li>
 <li><strong>Revert</strong> takes you back to the Apply screen with the same proposals and ticks, so you can try a different mix without asking the model again.</li>
-<li>An optional last step lets you <a href="#intensity-top">set the top of Intensity</a> on the running result.</li>
+<li>IGNITE shows every change, applies what you approve, then leaves the result running for you to <strong>Keep</strong> or <strong>Revert</strong>. Keep closes the window. To tune how hard the result reacts, use <a href="#intensity-top">Set the top of Intensity</a> under Make it react.</li>
 </ul>
 <figure class="si-shot">
   <img class="guide-screenshot" src="../assets/product/ikandy-196-ignite-key.png" width="1280" height="720" loading="lazy" alt="The card IGNITE needs your AI key, open over the Shader Import screen: a provider menu set to Claude (Anthropic), an empty key box, the box to tick to enable AI, and the buttons Save and check and Cancel.">
 </figure>
 
 <h3 id="intensity-top">Set the top of Intensity</h3>
-<p>New in 1.9.6. After you load an imported GLSL or WGSL scene, you can preview it at 11 and choose how strongly it reacts:</p>
+<p>New in 1.9.6. After you load an imported GLSL or WGSL scene, the <strong>Set the top of Intensity</strong> card under Make it react lets you preview it at 11 and choose how strongly it reacts. Press Preview at 11 (the slider starts at the top), then pull the slider down until the scene reacts the way you like. Moving the slider starts the preview too.</p>
 <ul class="include-list">
 <li><strong>Preview at 11</strong> plays the scene at the top of the dial without moving or saving your own dial. Changing the dial or closing the panel ends the preview.</li>
 <li><strong>Maximum response</strong> sets the top of this scene&rsquo;s dial. It shapes the whole dial for this scene, including how hard it is driven and the Motion and Light-Sync it gets.</li>

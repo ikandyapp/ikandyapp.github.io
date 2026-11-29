@@ -108,7 +108,7 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
   <h3>IGNITE, beside the picture</h3>
   <p class="wn-sub"><strong>Improved</strong> &middot; Review each change while the scene plays</p>
   <figure class="mo-shot"><img class="guide-screenshot" src="../assets/product/ikandy-196-ignite-key.png" width="1280" height="720" loading="lazy" alt="The card IGNITE needs your AI key, with a provider menu, a key box, the AI notice to tick, and Save and check or Cancel."></figure>
-  <p>IGNITE&rsquo;s steps now open beside the picture, so you can watch the scene while you review a change. A new last step lets you set how strongly the scene reacts at the top of Intensity. If no AI key is saved, IGNITE asks for it right there, checks it, and carries on. Cancel leaves your shader exactly as it was.</p>
+  <p>IGNITE&rsquo;s steps now open beside the picture, so you can watch the scene while you review a change. IGNITE shows every change, applies what you approve, and leaves the result running for you to Keep or Revert. To set how strongly the scene reacts at the top of Intensity, use the Set the top of Intensity card under Make it react. If no AI key is saved, IGNITE asks for it right there, checks it, and carries on. Cancel leaves your shader exactly as it was.</p>
   <p class="wn-where">Where: Create, Shader Import, Make it react</p>
   <h3>The Workshop shelf</h3>
   <p class="wn-sub"><strong>New</strong> &middot; Browse on every plan, download with Pro &middot; Without leaving IKANDY</p>
@@ -128,7 +128,7 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
   <h3>A tidier library</h3>
   <p class="wn-sub"><strong>Changed</strong> &middot; Your shaders in My Scenes, makers in Artists</p>
   <figure class="mo-shot"><img class="guide-screenshot" src="../assets/product/ikandy-196-artists.png" width="1280" height="720" loading="lazy" alt="The Artists shelf with its maker pills and each maker&#x27;s scenes shown with covers."></figure>
-  <p>Shaders you import yourself now live in My Scenes, in their own Your Shaders section, still credited to their artist. The Artists shelf keeps the artists that come with IKANDY and the shaders you download from the Workshop, each under its maker. Publish a scene of yours and it joins that shelf for everyone who downloads it. Opening the library takes you to what is playing and marks its card.</p>
+  <p>Shaders you import yourself now live in My Scenes, in their own Your Shaders section, still credited to their artist. The Artists shelf keeps the artists that come with IKANDY and the shaders you download from the Workshop, each under its maker. Publish a shader of yours and it joins that shelf for everyone who downloads it, filed under the artist it names. Opening the library takes you to what is playing and marks its card.</p>
   <p class="wn-where">Where: Library</p>
   <h3>Also</h3>
   <ul class="include-list">
@@ -141,10 +141,10 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
   <ul class="include-list">
   <li>Shader Import has a new screen: the picture on the left with the artist and a list of what the shader asks for, the code on the right with one tab per pass and its four inputs. When a shader asks for something IKANDY cannot give, such as its own sound track or a webcam, the list says so, and a working picture pass still plays.</li>
   <li>Shader Import takes fragment shaders written for GLSL Sandbox, KodeLife and Bonzomatic, dropped as a file or pasted in. They play, react and save like any other imported shader.</li>
-  <li>In Shader Import, each image input on a tabbed shader can use its own picture, and a cube input can use six square pictures you choose. A picture follows the repeat and filter the shader asked for; one you pick yourself repeats at its edges, as on Shadertoy, instead of smearing its last row of pixels. The gear on each input has two menus, Edges (Stop, Repeat, Mirror) and Pixels (Smooth, Sharp), for pictures and for buffers. That is saved with the scene.</li>
+  <li>In Shader Import, each image input on a tabbed shader can use its own picture, and a cube input can use six square pictures you choose. A picture follows the repeat and filter the shader asked for. On a fresh pasted shader, the first picture you pick for an input repeats at its edges, as on Shadertoy. The gear on an input you can edit has two menus, Edges (Stop, Repeat, Mirror) and Pixels (Smooth, Sharp), for pictures and for buffers, and a change applies while the preview keeps playing. That is saved with the scene.</li>
   <li>A saved scene still opens when one of its picture files has been deleted. It opens without that picture and says so; open it in Shader Import to choose the picture again.</li>
   <li>Start over, next to Export file, clears the code, the passes, the picture and the knobs so you can begin a new import. It asks first, and your saved scenes are not touched.</li>
-  <li>IGNITE&rsquo;s steps open beside the picture, over the code column. An optional last step sets the scene&rsquo;s maximum Intensity response.</li>
+  <li>IGNITE&rsquo;s steps open beside the picture, over the code column. IGNITE leaves the result running for you to Keep or Revert, and Keep closes the window.</li>
   <li>If you press IGNITE with no AI key saved, it asks for the key right there, checks it, and carries on. Cancel leaves your shader as it was.</li>
   <li>IGNITE&rsquo;s Revert takes you back to the Apply screen with the same proposals and ticks, so you can try a different mix without asking the model again.</li>
   <li>When you Save a scene, its knobs are saved where you left them, so a scene you share opens with your settings. A color you pick for a shader knob is kept when you save and reopen the scene.</li>
@@ -152,13 +152,13 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
   <li>Importing a WGSL shader after a GLSL one, or a GLSL one after a WGSL one, now shows the new shader. Before, the screen could stay black or keep the old picture.</li>
   <li>The Workshop tab of the Preset Finder shows what is on the Steam Workshop. Browsing is open to every plan. Downloading and publishing need Pro.</li>
   <li>A shader you download from the Workshop goes to the Artists shelf under its maker when it names one, and AI art goes to My Scenes. A scene already in your library says where it is, and a scene you published yourself is marked YOUR UPLOAD.</li>
-  <li>How the two shelves work: what you make or import stays in My Scenes on your PC, marked MINE. When you publish it to the Workshop, everyone who downloads it finds it under Artists, filed under the artist you credited, or under your publishing name when the work is your own. Your own copy stays in My Scenes.</li>
-  <li>Please share what you make. Publish work that is yours to share: something you made yourself, with or without AI help, work its author released as CC0, or work whose license allows sharing with credit. Name the original artist in the BY box, keep any license line that is in the code, and never put another artist&rsquo;s name on your own work. If you are not sure, enjoy it on your own PC and leave it unpublished.</li>
+  <li>How the two shelves work: what you make or import stays in My Scenes on your PC. When you publish a shader to the Workshop, everyone who downloads it finds it under Artists, filed under the artist it names. Your own copy stays in My Scenes.</li>
+  <li>Please share what you make. Share a scene when you have permission to distribute its code and every included picture on the Workshop: work you made yourself, with or without AI help, work its author released as CC0, or work whose license allows it. Follow the license terms, credit the artist in the BY box, and never put another artist&rsquo;s name on your own work. If you are not sure, enjoy it on your own PC and leave it unpublished.</li>
   <li>Each Workshop card shows its maker, its kind, votes and subscribers, and its size once Steam has the files or when the scene was published from this version on. Click a card for a larger picture and the full description.</li>
   <li>If IKANDY cannot reach Steam, the Workshop shelf says so and offers Try again. Everything else keeps working without Steam.</li>
   <li>Deleting a Workshop scene from your library also unsubscribes it in Steam, so it is not offered back.</li>
   <li>Scenes you share on the Workshop or export to a file now carry every saved shader input picture. A scene that uses them is published as a new Workshop item marked Requires IKANDY 1.9.6.</li>
-  <li>A scene package made by a newer IKANDY now says &ldquo;This package needs IKANDY x or newer&rdquo; instead of reading as damaged.</li>
+  <li>A scene package that needs a newer IKANDY now says &ldquo;This package needs IKANDY x or newer&rdquo; instead of reading as damaged.</li>
   <li>Using an item on either wheel of the Quick Access ring, Pets included, is part of Pro. Both wheels open on every plan.</li>
   <li>One search box above the shelf list looks through every shelf except Workshop and Input, and groups results by shelf. Each group has an Open shelf button. Escape clears the search first, and closes the Preset Finder on the next press.</li>
   <li>The console works from the keyboard in more places: Light-Sync and FX Pulse turn with the arrow keys, and the God Rays and LUT pop-ups take focus when they open and close with Escape.</li>
