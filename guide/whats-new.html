@@ -111,10 +111,15 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
   <p>IGNITE&rsquo;s steps now open beside the picture, so you can watch the scene while you review a change. Set the top of Intensity, under Make it react, lets you choose how strongly the scene reacts: move the slider and the scene previews at 11. If no AI key is saved, IGNITE asks for it right there, checks it, and carries on. Cancel leaves your shader exactly as it was.</p>
   <p class="wn-where">Where: Create, Shader Import, Make it react</p>
   <h3>The Workshop shelf</h3>
-  <p class="wn-sub"><strong>New</strong> &middot; Browse on every plan, download with Pro &middot; Without leaving IKANDY</p>
+  <p class="wn-sub"><strong>New</strong> &middot; Free and Pro &middot; Browse and download without leaving IKANDY</p>
   <figure class="mo-shot"><img class="guide-screenshot" src="../assets/product/ikandy-196-workshop-shelf.png" width="1280" height="720" loading="lazy" alt="The Workshop shelf in the library: scene cards with their makers, votes, subscribers and sizes, each with DOWNLOAD and DETAILS."></figure>
   <p>The Workshop tab of the Library shows what players have shared on the Steam Workshop. Everyone can browse it, and downloading is part of Pro. One press adds a scene to your library: a shader goes to the Artists shelf under its maker, and AI art goes to My Scenes. Each card shows who made it and its votes, and a scene you already have says where it is. Publishing is part of Pro too.</p>
   <p class="wn-where">Where: Library, Workshop</p>
+  <h3>A tidier library</h3>
+  <p class="wn-sub"><strong>Changed</strong> &middot; Your shaders in My Scenes, makers in Artists</p>
+  <figure class="mo-shot"><img class="guide-screenshot" src="../assets/product/ikandy-196-artists.png" width="1280" height="720" loading="lazy" alt="The Artists shelf with its maker pills and each maker&#x27;s scenes shown with covers."></figure>
+  <p>Shaders you import yourself now live in My Scenes, in their own Your Shaders section, still credited to their artist. The Artists shelf keeps the artists that come with IKANDY and the shaders you download from the Workshop, each under its maker. Publish a shader of yours with its artist named and it joins that shelf for everyone who downloads it. Opening the library takes you to what is playing and marks its card.</p>
+  <p class="wn-where">Where: Library</p>
   <h3>Search every shelf at once</h3>
   <p class="wn-sub"><strong>New</strong> &middot; One box for the whole library</p>
   <figure class="mo-shot"><img class="guide-screenshot" src="../assets/product/ikandy-196-search.png" width="1280" height="720" loading="lazy" alt="The library search box with neon typed: 14 results on 2 shelves, grouped by shelf."></figure>
@@ -125,11 +130,6 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
   <figure class="mo-shot"><img class="guide-screenshot" src="../assets/product/ikandy-196-console.png" width="1280" height="720" loading="lazy" alt="The Full console on a new profile, with Intensity, Speed, the Audio FX knobs and the Reactivity section."></figure>
   <p>Light-Sync and FX Pulse turn with the arrow keys like the other knobs, and the God Rays and LUT pop-ups close with Escape. A key pressed on a knob no longer also fires a shortcut. Text on the console is easier to read on all four themes, and small controls have a larger click area. The LIVE lamp lights only while a Show is running or a Spout or NDI output is on.</p>
   <p class="wn-where">Where: The console</p>
-  <h3>A tidier library</h3>
-  <p class="wn-sub"><strong>Changed</strong> &middot; Your shaders in My Scenes, makers in Artists</p>
-  <figure class="mo-shot"><img class="guide-screenshot" src="../assets/product/ikandy-196-artists.png" width="1280" height="720" loading="lazy" alt="The Artists shelf with its maker pills and each maker&#x27;s scenes shown with covers."></figure>
-  <p>Shaders you import yourself now live in My Scenes, in their own Your Shaders section, still credited to their artist. The Artists shelf keeps the artists that come with IKANDY and the shaders you download from the Workshop, each under its maker. Publish a shader of yours with its artist named and it joins that shelf for everyone who downloads it. Opening the library takes you to what is playing and marks its card.</p>
-  <p class="wn-where">Where: Library</p>
   <h3>Also</h3>
   <ul class="include-list">
   <li>Shader Import takes shaders written for GLSL Sandbox, KodeLife and Bonzomatic.</li>
@@ -166,6 +166,8 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
   <li>If you press IGNITE with no AI key saved, it asks for the key right there, checks it, and carries on. Cancel leaves your shader as it was.</li>
   <li>While IGNITE waits on your AI provider it says it is running and that this can take a minute or two.</li>
   <li>A working AI key is no longer reported as could not be reached when IGNITE or AI Create checks it.</li>
+  <li>A Workshop card can name the artist of the work beside the person who shared it. Cards already on the Workshop show the uploader until their owner publishes again with the Artist set and the description edited.</li>
+  <li>IGNITE and AI Create work again for players whose Claude setting named Sonnet 4.5, which Anthropic retired on November 30: IKANDY now uses Sonnet 4.6 in its place, with nothing for you to change. If Claude refuses your key or does not offer the model you chose, IGNITE says which one in plain words with a button to the key setup, and a newer style of Claude key is accepted.</li>
   <li>IGNITE&rsquo;s Revert takes you back to the Apply screen with the same proposals and ticks, so you can try a different mix without asking the model again.</li>
   <li>Shaders you import yourself live in My Scenes, in a Your Shaders section at the top. The LUMINAL world tours you unlock sit on the Game shelf beside the game.</li>
   <li>How the two shelves work: what you make or import stays in My Scenes on your PC. When you publish a shader to the Workshop, everyone who downloads it finds it under Artists when it names an artist, filed under that name.</li>
@@ -175,6 +177,7 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
   <li>If IKANDY cannot reach Steam, the Workshop shelf says so and offers Try again. Everything else keeps working without Steam.</li>
   <li>Deleting a Workshop scene from your library also unsubscribes it in Steam, so it is not offered back.</li>
   <li>If your library holds the same Workshop download more than once, an extra identical copy that nothing uses is removed when you open the Workshop shelf.</li>
+  <li>Publishing to the Workshop uses one screen from every button, with an Artist line for who made the original work, and updating an item keeps its title, description and visibility unless you change them.</li>
   <li>Scenes you share on the Workshop or export to a file now carry every saved shader input picture. A scene that uses them is published as a new Workshop item marked Requires IKANDY 1.9.6. Scenes made from a personal photo, and scenes you downloaded, still cannot be shared again.</li>
   <li>A scene that uses IKANDY&rsquo;s own inputs and gear settings keeps them when you save it, publish it to the Workshop or export it to a file. On 1.9.5 or older those inputs are empty, and Mipmap reads as Smooth.</li>
   <li>A scene package that needs a newer IKANDY now says which version it needs, instead of reading as damaged.</li>

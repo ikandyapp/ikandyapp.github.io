@@ -75,7 +75,7 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 
 <section>
   <h2>The Workshop shelf</h2>
-  <p class="lead">The <strong>Workshop</strong> shelf of the Preset Finder shows what players have shared on the Steam Workshop, and lets you take what you want without leaving IKANDY. Anyone can browse the shelf. Downloading and publishing are Pro features.</p>
+  <p class="lead">The <strong>Workshop</strong> shelf of the Library shows what players have shared on the Steam Workshop, and lets you take what you want without leaving IKANDY. Anyone can browse the shelf. Downloading and publishing are Pro features.</p>
 
   <figure class="ws-shot">
     <img class="guide-screenshot" src="../assets/product/ikandy-196-workshop-shelf.png" width="1280" height="720" loading="lazy" alt="The Workshop shelf in the library: a search box, PUBLISH YOUR WORK, the filters Everything, AI Art, Shader Works and In my library, the sorts Trending, Newest and Most subscribed, a Refresh button, and the line Everything you download here goes to the Artists shelf, under the name of its maker. Below, a grid of scene cards, each with its maker, votes, subscribers, size, a DOWNLOAD button and DETAILS.">
@@ -84,7 +84,7 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
   <h3>Browse and download</h3>
   <ol class="steps">
     <li>Open the Library and choose <strong>WORKSHOP</strong> on the rail. Search the Workshop, show Everything, AI Art, Shader Works or what is In my library, and sort by Trending, Newest or Most subscribed.</li>
-    <li>Each card shows who made it, what kind of scene it is, its votes and subscribers, when it was posted and updated, and its size once Steam has the files on your PC (and before that for scenes published from IKANDY 1.9.6 on). Click a card for a larger picture, the full description and more by the same maker.</li>
+    <li>Each card shows who made it, what kind of scene it is, its votes and subscribers, when it was posted and updated, and its size once Steam has the files on your PC (and before that for scenes published from IKANDY 1.9.6 on). When the person who shared a scene names the artist of the work, the card reads <strong>by</strong> the artist and <strong>shared by</strong> the person who shared it. Cards already on the Workshop show the uploader until their owner publishes again with the Artist set and the description edited. Click a card for a larger picture, the full description and more shared by the same person.</li>
     <li>Press <strong>DOWNLOAD</strong>. Downloading needs Pro: on the free Base plan, the button shows the Pro offer instead. With Pro, one press adds the scene to your library: a shader goes to the <strong>Artists</strong> shelf under its maker when it names one, and AI art goes to My Scenes. Progress shows on the card, and if a download fails, the card says why.</li>
     <li>A scene you already have is marked and offers to take you to it; downloading it again adds nothing. A scene you published yourself is marked <strong>YOUR UPLOAD</strong> and is never offered back to you as a download.</li>
     <li>Scenes you subscribed to in the Steam app show as ready to add, with one press to add them all. Adding them needs Pro as well.</li>
@@ -94,10 +94,11 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
   <h3>Publish your work</h3>
   <ol class="steps">
     <li>Launch IKANDY through Steam: publishing needs the Steam client.</li>
-    <li>On the WORKSHOP shelf press <strong>PUBLISH YOUR WORK</strong>, or press <strong>Publish to Workshop</strong> on the <a href="shader-import.html">Shader Import</a> screen.</li>
-    <li>Choose the scene, give it a title and a description, and pick who it publishes as: your Steam name or your IKANDY handle (a verified Shadertoy import can also go out under its original author&rsquo;s Shadertoy name). Shader credits and filenames always use the IKANDY handle.</li>
+    <li>On the WORKSHOP shelf press <strong>PUBLISH YOUR WORK</strong>, right-click a scene in My Scenes and choose <strong>Submit to Steam Workshop</strong>, or press <strong>Publish to Workshop</strong> on the <a href="shader-import.html">Shader Import</a> screen (save the shader first). Every button opens the same publish screen.</li>
+    <li>Choose the scene, give it a title, a description and a visibility, and set the <strong>Artist</strong> line to who made the original work. This is the name the console shows as the artist. Then pick who it publishes as, the uploader: your Steam name or your IKANDY handle (a verified Shadertoy import can also go out under its original author&rsquo;s Shadertoy name). Shader credits and filenames always use the IKANDY handle.</li>
     <li>Tick the rights box, press <strong>Publish to Workshop</strong>, and accept Steam's one-time Workshop legal agreement, or the item stays hidden.</li>
-    <li>Items are tagged by how they were made and published as Public, with a preview image generated for you. Renaming a scene later keeps its identity, so the Workshop preview does not go missing.</li>
+    <li>Items are tagged by how they were made and published as Public unless you choose otherwise, with a preview image generated for you. Renaming a scene later keeps its identity, so the Workshop preview does not go missing.</li>
+    <li>To update an item, publish the scene again. The update keeps its title, description and visibility unless you change them. A changed Artist is saved to the scene at once, and the Workshop card shows it once you also edit the description.</li>
   </ol>
   <p>A shared shader carries its saved knob settings, so it opens the way you left it. A scene that uses its own input pictures carries them too, and is published as a new Workshop item marked <strong>Requires IKANDY 1.9.6</strong>. Its input choices and its Edges and Pixels settings travel with it as well. A scene that uses IKANDY&rsquo;s own Shader Import inputs (noise, Stone, Wood, Marble, the 3D volumes, the Keyboard) or Mipmap also says <strong>Requires IKANDY 1.9.6</strong> at the top of its description; an older IKANDY shows those inputs as empty. Scenes made from a personal photo, and scenes you downloaded, cannot be shared again.</p>
 
