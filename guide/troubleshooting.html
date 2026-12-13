@@ -160,19 +160,21 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
       <div class="tr-body">
         <p>Confirm the source is connected: the console bar's Now Playing zone should show the track name and source.</p>
         <p>Visuals react to <strong>system audio</strong> regardless of which source you&rsquo;ve picked for track info. If the visualizer is static while music plays, audio isn&rsquo;t reaching IKANDY. Click <strong>🎤 Reconnect Audio</strong> in <strong>Setup (⚙) → AUDIO tab</strong>, and check Windows microphone permissions.</p>
+        <p>A player set to WASAPI exclusive, ASIO or bit-perfect output cannot be heard by any app, because its sound never passes through Windows. Switch the player to its default or shared output.</p>
       </div>
     </details>
 
     <details class="tr">
       <summary>I have 5.1 or 7.1 surround sound and the visuals barely move</summary>
       <div class="tr-body">
-        <p>IKANDY captures a stereo loopback stream. With 5.1/7.1 configured, Windows mixes most music into rear/centre/sub channels, leaving the front L/R that IKANDY captures very quiet.</p>
-        <p><strong>Fix:</strong> set your default output to <strong>Stereo (2 channel)</strong>:</p>
+        <p>IKANDY listens to surround sound and folds it down to stereo for the visuals and for recordings, so you can keep your speaker setup. If the visuals stay flat or weak while music plays, work down this list:</p>
         <ol style="margin-top:8px;list-style-position:inside;">
-          <li>Right-click speaker icon → <strong>Sounds → Playback</strong> tab.</li>
-          <li>Right-click your active output → <strong>Configure Speakers</strong> → choose <strong>Stereo</strong>.</li>
-          <li>Right-click again → <strong>Properties → Advanced</strong> → pick a 2-channel format from <strong>Default Format</strong>.</li>
-          <li>Apply, then in IKANDY hit <strong>🎤 Reconnect Audio</strong> in <strong>Setup (⚙) → AUDIO tab</strong>.</li>
+          <li><strong>Pick your player.</strong> Open <strong>Setup (⚙) → AUDIO tab → What to visualize</strong>, click <strong>Scan for apps</strong> and choose your music app. Listening to one app folds every channel into the mix, centre and rear speakers included.</li>
+          <li><strong>Turn on Stereo Mix</strong> if your sound card has it. Some sound cards in 5.1 or 7.1 mode refuse the normal capture, and IKANDY then listens through Stereo Mix. Right-click the speaker icon → <strong>Sounds → Recording</strong> tab, right-click the list → <strong>Show Disabled Devices</strong>, then right-click <strong>Stereo Mix</strong> → <strong>Enable</strong>.</li>
+          <li><strong>Use shared output in your player.</strong> WASAPI exclusive, ASIO and bit-perfect modes send sound straight to the device, past Windows, and no app can listen to them. Choose your player&rsquo;s default or shared output.</li>
+          <li><strong>Turn off Dolby or DTS passthrough</strong> (bitstream) to a receiver. That signal is only decoded by the receiver. Surround sound your PC decodes itself is heard normally.</li>
+          <li>After any of these, click <strong>🎤 Reconnect Audio</strong> in <strong>Setup (⚙) → AUDIO tab</strong>.</li>
+          <li><strong>Last resort:</strong> set Windows to stereo. Right-click the speaker icon → <strong>Sounds → Playback</strong> tab, right-click your output → <strong>Configure Speakers</strong> → <strong>Stereo</strong>, then Reconnect Audio.</li>
         </ol>
       </div>
     </details>
