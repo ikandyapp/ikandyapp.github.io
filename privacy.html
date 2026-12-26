@@ -372,7 +372,7 @@ footer.ftr a{text-decoration:none}
   <p class="page-tag">Legal: Privacy Policy</p>
   <h1 class="page-title">Your Data.<br>Your Rules.</h1>
   <p class="page-lead">A plain-language explanation of what IKANDY collects, what it doesn't, and how you can control or request deletion of your data.</p>
-  <div class="meta-line">Version 2.11 · Effective 2026-11-18</div>
+  <div class="meta-line">Version 2.12 · Effective 2026-12-25</div>
 </header>
 
 <main id="main-content">
@@ -381,7 +381,7 @@ footer.ftr a{text-decoration:none}
     <div class="callout-title">Quick Summary</div>
     <ul>
       <li><strong>Optional telemetry is off by default.</strong> Usage analytics and crash diagnostics are separate, optional controls. You may enable either in Setup &rarr; PRIVACY and change your choice at any time.</li>
-      <li><strong>A few connections are required rather than optional.</strong> Checking a paid tier, checking for an update outside Steam, and completing a deletion request all contact a server so the feature can work. They carry your install ID and app version, they are not telemetry, and the telemetry toggles do not switch them off. They are listed in full below.</li>
+      <li><strong>A few connections are required rather than optional.</strong> Checking a paid tier, checking for an update outside Steam, and completing a deletion request all contact a server so the feature can work. They carry your install ID and app version, and the paid tier check also carries your Steam account number. They are not telemetry, and the telemetry toggles do not switch them off. They are listed in full below.</li>
       <li><strong>Optional app analytics are tied to a random install ID</strong> generated on your machine, not a Steam account identifier.</li>
       <li><strong>For app telemetry, we derive a coarse region</strong> (country level) from your connection to see where IKANDY is used. Our application database does not store the raw IP address.</li>
       <li><strong>We do not ask for your name or email to use the app.</strong> We do not collect music or audio content, file names, or account credentials for our own servers.</li>
@@ -407,8 +407,8 @@ footer.ftr a{text-decoration:none}
       </thead>
       <tbody>
         <tr>
-          <td><strong>Nothing, for ownership</strong></td>
-          <td>Ownership and tier verify <strong>locally</strong> through the Steam client on your machine. Our servers are not involved and never receive your Steam identity.</td>
+          <td><strong>Steam ownership check</strong></td>
+          <td>Steam on your PC tells IKANDY which tier you own. While you are online, IKANDY also sends our server a Steam sign-in ticket and your Steam account number, so our server can confirm the purchase with Valve. We use the number only for that, and it can appear in our server's technical logs.</td>
           <td>Unlocks the tier you purchased for core local playback. Steam and optional online features may require a connection.</td>
         </tr>
         <tr>
@@ -431,7 +431,7 @@ footer.ftr a{text-decoration:none}
     <p><strong>Historical beta builds (pre-release).</strong> Before the beta closed, access could validate against our server with a random Beta ID (a UUID generated on first install) and a one-way SHA-256 device-fingerprint hash derived from device attributes. Historical records may remain subject to the retention and deletion terms below. The original device attributes are not recoverable from the hash, but the resulting value is treated as a pseudonymous identifier where applicable law considers it personal data.</p>
 
     <h3>Connections that are not telemetry</h3>
-    <p>Some features contact a server in order to work at all. These are separate from the optional telemetry described in the next section: they are <strong>not</strong> covered by the telemetry toggles, and each one happens only when the feature it belongs to actually runs. None of them carries your name, email, Steam identity, or anything about what you are playing or making.</p>
+    <p>Some features contact a server in order to work at all. These are separate from the optional telemetry described in the next section: they are <strong>not</strong> covered by the telemetry toggles, and each one happens only when the feature it belongs to actually runs. None of them carries your name, email, or anything about what you are playing or making. Only the entitlement check carries your Steam account number.</p>
     <table class="data-table">
       <thead>
         <tr><th>Connection</th><th>What it involves</th><th>When it happens</th></tr>
@@ -439,8 +439,8 @@ footer.ftr a{text-decoration:none}
       <tbody>
         <tr>
           <td><strong>Pro or Studio entitlement check</strong></td>
-          <td>Your install ID, used to look up whether a paid tier is recorded for it. The answer is signed by our server and cached on your machine, so your paid features keep working offline for up to 37 days between checks. IKANDY itself never stops working offline: if the cached answer does go stale, the app continues on the free tier rather than shutting you out.</td>
-          <td>When a Pro or Studio feature is used, and in the background roughly once a week to renew the cached answer while you are online. Ownership bought through Steam is confirmed locally by the Steam client instead, and our servers are not involved in that check.</td>
+          <td>Your install ID, used to look up whether a paid tier is recorded for it. While Steam is running, the background check also sends a Steam sign-in ticket and your Steam account number, so our server can confirm the purchase with Valve. The answer is signed by our server and cached on your machine, so your paid features keep working offline for up to 37 days between checks. IKANDY itself never stops working offline: if the cached answer does go stale, the app continues on the free tier rather than shutting you out.</td>
+          <td>When a Pro or Studio feature is used, and in the background while you are online: shortly after start and every six hours on the free tier, about every five days with a paid tier. The Steam client on your PC also confirms a Steam purchase by itself.</td>
         </tr>
         <tr>
           <td><strong>Concurrent-device check</strong></td>
