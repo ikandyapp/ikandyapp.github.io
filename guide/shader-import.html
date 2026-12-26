@@ -108,7 +108,7 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
   <h1>Shader import + reactivity</h1>
   <p class="wiki-lead">A shader is a small program, usually one text file, that paints a picture on your graphics card, frame after frame. Bring one into IKANDY and it can react to the sound IKANDY hears. This page walks through the Shader Import screen step by step, then gives the IKANDY Shader Contract: what a shader can ask IKANDY for, and what IKANDY gives it. Only IGNITE needs an AI key.</p>
 
-<div class="wiki-note">This page describes IKANDY 1.9.6. Lines marked <strong>new in 1.9.6</strong> arrive with that version.</div>
+<div class="wiki-note"><strong>New in 1.9.19:</strong> Shader Import is the <a href="create.html#pages">Shader page of Create</a>. The steps and the pictures below show the screen of IKANDY 1.9.6, so on the new page the keys stand in other places. Lines marked <strong>new in 1.9.6</strong> arrived with that version.</div>
 
 <figure class="si-video" id="video">
   <figcaption class="si-video-cap">Watch a shader learn to follow the music, in 60 seconds. The captions are in the picture, and there is no sound.</figcaption>
@@ -129,7 +129,7 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 
 <section id="steps">
 <h2>Bring in a shader, step by step</h2>
-<p class="lead">Open <strong>Create</strong>, then <strong>Shader Import</strong>. The picture plays on the left, with the artist and a plain list of what the shader asks for. The code is on the right, with a tab for each pass and its four inputs. Four steps across the top walk you through a first import: <strong>Bring it in</strong>, <strong>Check it</strong>, <strong>Make it react</strong> and <strong>Save or share</strong>. Press the <strong>?</strong> at the top for a tour that outlines each part of the screen.</p>
+<p class="lead">Open <strong>Create</strong>, then <strong>Shader</strong>. The picture plays on the left, with the artist and a plain list of what the shader asks for. The code is on the right, with a tab for each pass and its four inputs. Four steps across the top walk you through a first import: <strong>Bring it in</strong>, <strong>Check it</strong>, <strong>Make it react</strong> and <strong>Save or share</strong>. Press the <strong>?</strong> at the top for a tour that outlines each part of the screen.</p>
 
 <figure class="si-shot">
   <img class="guide-screenshot" src="../assets/product/ikandy-196-import-screen.png" width="1280" height="720" loading="lazy" alt="The Shader Import screen. Across the top, the four steps: Bring it in, Check it, Make it react, Save or share, then the buttons Paste code, Open file, My Shadertoy and Paste a JSON export. On the left a soft pink glow plays in the preview, with the artist list and the card What this shader asks for, which shows Live audio. On the right the code box with an Image tab and a Pass button, Load under it, the four inputs for Image, and Make it react with IGNITE, Basic and Set the top of Intensity. Along the bottom: Save, Publish to Workshop, Export file, Start over, Open from My Scenes, Hide code, watch it play, and Close.">
@@ -465,13 +465,13 @@ value = clamp(knob &times; (1 + band &times; gain), min, max)</div>
 <h3>Does an AI key change any of this?</h3>
 <p>No. Everything above except IGNITE works without a key and offline. A key adds <strong>IGNITE</strong>, which reads a shader that does not react and proposes changes for you to review before anything applies; <strong>Fix with AI</strong>, which can offer a repair for a compile error; and <strong>AI Create</strong>, which writes whole scenes from a prompt. The cost is what your own provider charges. See <a href="ai-generation.html">AI scene generation</a>.</p>
 
-<h3>Can I build .milk presets in IKANDY?</h3>
-<p>Not today. IKANDY reads them: choose Import Preset Folder and IKANDY converts the supported files and checks them before adding eligible presets to the library. But nothing in the app writes a <code>.milk</code> file, so authoring still needs MilkDrop itself or a preset editor. See <a href="visualizers.html">Visualizers + presets</a>.</p>
+<h3>Can I make my own MilkDrop pictures in IKANDY?</h3>
+<p>Yes, since IKANDY 1.9.19. <a href="create.html#lab">The Lab</a> in Create starts from a template, or from equations you write yourself, and saves the result to your MilkDrop library. To bring in presets you already have, choose Import Preset Folder: IKANDY converts the supported files and checks them before adding eligible presets to the library. See <a href="visualizers.html">Visualizers + presets</a>.</p>
 
 <div class="wiki-note">Shader import ships in the Pro tier, alongside the AI shader studio. See <a href="../pricing/index.html">pricing</a>; the Steam page is authoritative. Accurate as of IKANDY 1.9.6. This page teaches Shader Contract 3.</div>
 </section>
 
-  <div class="pn"><a href="remote-control.html" style="--hue:#d24dff"><span class="lbl">&larr; Previous</span><span class="ttl" style="display:block">MIDI, phone remote, gamepad</span></a><a class="nxt" href="ai-generation.html" style="--hue:#33e0ff"><span class="lbl">Next &rarr;</span><span class="ttl" style="display:block">AI scene generation</span></a></div>
+  <div class="pn"><a href="create.html" style="--hue:#ff7a2f"><span class="lbl">&larr; Previous</span><span class="ttl" style="display:block">Create</span></a><a class="nxt" href="ai-generation.html" style="--hue:#33e0ff"><span class="lbl">Next &rarr;</span><span class="ttl" style="display:block">AI scene generation</span></a></div>
 </main>
 <footer class="ftr">
   <div class="ftr-in">

@@ -25,7 +25,7 @@ const outPath = join(root, 'assets', 'guide-index.json');
 const ORDER = [
   'whats-new', 'getting-started', 'audio-sources', 'visualizers', 'library', 'scenes', 'hdr', 'fx', 'motion',
   'comfort', 'capture-fx', 'spout', 'wallpaper', 'loops', 'lyrics', 'stage', 'logo', 'remote-control',
-  'shader-import', 'ai-generation', 'workshop', 'games', 'pets', 'controls', 'troubleshooting',
+  'create', 'shader-import', 'ai-generation', 'workshop', 'games', 'pets', 'controls', 'troubleshooting',
 ];
 
 const ENTITIES = {

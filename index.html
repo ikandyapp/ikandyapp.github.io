@@ -544,6 +544,10 @@ html.js .unit-in.in{opacity:1;transform:none}
 .product-note{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
   color:var(--ink-3);margin:18px 0 0}
 @media(max-width:860px){.product-grid{grid-template-columns:1fr}.product-shot img{aspect-ratio:16/9}}
+#create .product-shot img{aspect-ratio:16/9}
+.create-wide{margin:28px 0 18px}
+.create-why{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.02em;text-transform:uppercase;margin:46px 0 0}
+.create-more{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:26px 0 0;font-size:15px}
 
 /* ---------- spec sheet ---------- */
 .spec{max-width:760px}
@@ -641,6 +645,7 @@ html.js .unit-in.in{opacity:1;transform:none}
 .unit-in{position:relative;z-index:1}
 
 /* unit tags take their channel hue */
+#create .unit-tag b{color:var(--ch2)}
 #signal .unit-tag b{color:var(--ch1)}
 #rooms .unit-tag b{color:var(--ch2)}
 #spec .unit-tag b{color:var(--ch1)}
@@ -1002,14 +1007,69 @@ html.js .unit-in.in{opacity:1;transform:none}
         <figcaption><b>Stage console</b>Prepare the next look, crossfade, hit cues, route outputs, and keep performing from one surface.</figcaption>
       </figure>
     </div>
-    <p class="product-note">Captured from the July 2026 launch build. The September build has since gained the workspace rail, HDR output and the Create lanes.</p>
+    <p class="product-note">Captured from the July 2026 launch build. The September build has since gained the workspace rail, HDR output and Create.</p>
   </div>
 </section>
 
-<!-- ============ U2 PLATFORM ============ -->
+<!-- ============ U2 CREATE ============ -->
+<section class="unit" id="create">
+  <div class="unit-in">
+    <div class="unit-tag"><b>U2</b> CREATE</div>
+    <h2 class="unit-title">Put your name in it. Let the music break it.</h2>
+    <p class="unit-lead">Create is an instrument for making your own visuals. Start with a finished piece, put your name, your logo or a 3D model in it, and let the music break it, burn it and light it up.</p>
+    <figure class="product-shot create-wide">
+      <img src="assets/product/create/create.webp" width="1280" height="720" alt="The Create screen in IKANDY: a gold heart breaks apart and burns in front of a red MilkDrop picture, with faders, music keys and finished pieces around it" loading="lazy" decoding="async">
+      <figcaption><b>The Create screen</b>Everything you touch shows in the picture at once.</figcaption>
+    </figure>
+    <div class="product-grid">
+      <figure class="product-shot">
+        <img src="assets/product/create/name.webp" width="1280" height="720" alt="The word NOVA in solid gold, breaking apart and struck by lightning over laser beams" loading="lazy" decoding="async">
+        <figcaption><b>Your name, your logo, your 3D model</b>Make it chrome, gold, glass or black. Then set it on fire, add smoke or let lightning strike it.</figcaption>
+      </figure>
+      <figure class="product-shot">
+        <img src="assets/product/create/styles.webp" width="1280" height="720" alt="One skull in the nine styles Clean, Molten, Storm, Inferno, Ice, Ghost, Burnout, Overload and Dots" loading="lazy" decoding="async">
+        <figcaption><b>Nine styles</b>One press sets the material and the effects. Ice grows frost and icicles. Molten cracks open on the bass.</figcaption>
+      </figure>
+      <figure class="product-shot">
+        <img src="assets/product/create/infinity.webp" width="1280" height="720" alt="A mirror ball with smaller mirror balls on it, floating in an endless fractal hall" loading="lazy" decoding="async">
+        <figcaption><b>Fly into a fractal</b>A flight without an end. Every kick sends light down the hall and a drop throws you forward.</figcaption>
+      </figure>
+    </div>
+    <h3 class="create-why">Why it is special</h3>
+    <ol class="leads">
+      <li class="lead"><span class="lead-n">01</span><div>
+        <h3>It is solid, and the music breaks it.</h3>
+        <p>The kick makes it jump, the bass breaks it apart and the treble makes it sparkle. Every hit breaks it open somewhere new, and it is whole again on the beat.</p>
+      </div></li>
+      <li class="lead"><span class="lead-n">02</span><div>
+        <h3>It starts finished.</h3>
+        <p>Pick one of thirteen finished pieces and it plays at once: a skull, a crown, a helmet, a television, a mirror ball. Then change whatever you like.</p>
+      </div></li>
+      <li class="lead"><span class="lead-n">03</span><div>
+        <h3>It takes your own things.</h3>
+        <p>Your name, your logo, a 3D model of your dog. Put a photo, a movie, a MilkDrop picture or a shader from your library on any solid object, or fill the background with it.</p>
+      </div></li>
+      <li class="lead"><span class="lead-n">04</span><div>
+        <h3>You choose what the music moves.</h3>
+        <p>Drag Kick, Bass, Mid or Treble onto the picture. The places it can move light up, and you see what it does before you let go.</p>
+      </div></li>
+      <li class="lead"><span class="lead-n">05</span><div>
+        <h3>You can play it by hand.</h3>
+        <p>Drag the background to bend it. When the track climbs, hold Build, then let go. If the next beat is close, the drop waits for it.</p>
+      </div></li>
+      <li class="lead"><span class="lead-n">06</span><div>
+        <h3>It joins your show.</h3>
+        <p>Save puts your piece in My Scenes. Add it to Favorites or a playlist, fade into it, or let PILOT and AUTO pick it.</p>
+      </div></li>
+    </ol>
+    <p class="create-more"><span class="chip chip-pro">Pro</span> <a href="guide/create.html">See what you can bring and how to use it &rarr;</a></p>
+  </div>
+</section>
+
+<!-- ============ U3 PLATFORM ============ -->
 <section class="unit" id="platform">
   <div class="unit-in">
-    <div class="unit-tag"><b>U2</b> WHAT IT IS</div>
+    <div class="unit-tag"><b>U3</b> WHAT IT IS</div>
     <h2 class="unit-title">Sold as a visualizer. Built as an engine.</h2>
     <p class="unit-lead">Nobody can digest the whole feature list, so here is the shape of it: six things one app does, all on the same audio brain, the same HDR finish and the same library. Everything you can watch is free. Pro opens creation and outputs. Studio opens the performance rig, and Studio is not on Steam yet.</p>
     <div class="verbs">
@@ -1022,7 +1082,7 @@ html.js .unit-in.in{opacity:1;transform:none}
       <div class="verb">
         <span class="verb-n">02 &middot; Create</span>
         <h3>Make scenes you own.</h3>
-        <p>AI Create writes a new scene from a prompt on your own provider key. Shader Import brings Shadertoy, ISF, GLSL Sandbox, KodeLife, Bonzomatic, GLSL and WGSL work in with knobs attached. Image Studio turns a photo into a living scene, Logo Studio sets your mark in liquid metal or glass, and Steam Workshop carries all of it to other players.</p>
+        <p>Build a piece from solid objects, your name, your logo or a 3D model, and choose what the music does to it. The Shader page brings Shadertoy, ISF, GLSL Sandbox, KodeLife, Bonzomatic, GLSL and WGSL work in with knobs attached. The Image page puts your logo over any visual, and AI Create writes a new scene from a prompt on your own provider key. Steam Workshop carries shaders and AI art to other players. <a href="#create">See Create</a>.</p>
         <div class="chips"><span class="chip chip-pro">Pro</span></div>
       </div>
       <div class="verb">
@@ -1053,10 +1113,10 @@ html.js .unit-in.in{opacity:1;transform:none}
   </div>
 </section>
 
-<!-- ============ U3 FIRST IN CLASS ============ -->
+<!-- ============ U4 FIRST IN CLASS ============ -->
 <section class="unit" id="signal">
   <div class="unit-in">
-    <div class="unit-tag"><b>U3</b> WHY IT LEADS</div>
+    <div class="unit-tag"><b>U4</b> WHY IT LEADS</div>
     <h2 class="unit-title">Seven things nothing else in the category does at once.</h2>
     <p class="unit-lead">Every line below describes shipped behavior in the current build. Where a feature belongs to a paid tier, the tier is named. Where that tier is not on Steam yet, that is said too.</p>
     <ol class="leads">
@@ -1074,7 +1134,7 @@ html.js .unit-in.in{opacity:1;transform:none}
       </div></li>
       <li class="lead"><span class="lead-n">04</span><div>
         <h3>It makes its own content.</h3>
-        <p>AI Create generates scenes on your own provider key. Shader Import takes Shadertoy, ISF, GLSL Sandbox, KodeLife, Bonzomatic, GLSL and WGSL with sealed provenance receipts. Image Studio gives any photo a depth map and a life. Workshop carries all of it between players.</p>
+        <p>AI Create generates scenes on your own provider key. The Shader page takes Shadertoy, ISF, GLSL Sandbox, KodeLife, Bonzomatic, GLSL and WGSL with sealed provenance receipts. The Lab makes MilkDrop pictures from templates, faders or your own equations. Workshop carries shaders and AI art between players.</p>
       </div></li>
       <li class="lead"><span class="lead-n">05</span><div>
         <h3>Comfort is there when you want it.</h3>
@@ -1092,10 +1152,10 @@ html.js .unit-in.in{opacity:1;transform:none}
   </div>
 </section>
 
-<!-- ============ U4 ROOMS ============ -->
+<!-- ============ U5 ROOMS ============ -->
 <section class="unit" id="rooms">
   <div class="unit-in">
-    <div class="unit-tag"><b>U4</b> WHO IT'S FOR</div>
+    <div class="unit-tag"><b>U5</b> WHO IT'S FOR</div>
     <h2 class="unit-title">One app. Three rooms.</h2>
     <div class="rooms">
       <div class="room">
@@ -1118,10 +1178,10 @@ html.js .unit-in.in{opacity:1;transform:none}
   </div>
 </section>
 
-<!-- ============ U5 SPEC ============ -->
+<!-- ============ U6 SPEC ============ -->
 <section class="unit" id="spec">
   <div class="unit-in">
-    <div class="unit-tag"><b>U5</b> ENGINE SPEC</div>
+    <div class="unit-tag"><b>U6</b> ENGINE SPEC</div>
     <h2 class="unit-title">The sheet.</h2>
     <div class="spec">
       <div class="spec-row"><span class="spec-k">Reactive visuals</span><span class="spec-dots"></span><span class="spec-v">over 500: MilkDrop, WarpField, shader scenes, 3D and compute worlds <em>free</em></span></div>
@@ -1131,7 +1191,7 @@ html.js .unit-in.in{opacity:1;transform:none}
       <div class="spec-row"><span class="spec-k">HDR output</span><span class="spec-dots"></span><span class="spec-v">scRGB on HDR displays, 1.5x to 4x headroom, Display P3 wide gamut, per-display mapping <em>every tier</em></span></div>
       <div class="spec-row"><span class="spec-k">Audio capture</span><span class="spec-dots"></span><span class="spec-v">per-app WASAPI loopback, Smart Auto, true 5.1 and 7.1 downmix <em>free</em> &middot; line-in and interfaces <em>studio</em></span></div>
       <div class="spec-row"><span class="spec-k">Musical Director</span><span class="spec-dots"></span><span class="spec-v">tempo, beat, sections, 8, 16 and 32 bar phrases, with confidence, from the raw signal</span></div>
-      <div class="spec-row"><span class="spec-k">Create</span><span class="spec-dots"></span><span class="spec-v">AI Create (bring your own key) &middot; Shadertoy, ISF, GLSL Sandbox, KodeLife, Bonzomatic, GLSL, WGSL import &middot; Image Studio &middot; Logo Studio &middot; Workshop <em>pro</em></span></div>
+      <div class="spec-row"><span class="spec-k">Create</span><span class="spec-dots"></span><span class="spec-v">solid pieces from words, logos and GLB models: 19 shapes, 14 effects, nine styles &middot; Shadertoy, ISF, GLSL Sandbox, KodeLife, Bonzomatic, GLSL, WGSL import &middot; logos and images &middot; AI Create (bring your own key) &middot; Workshop publishing <em>pro</em></span></div>
       <div class="spec-row"><span class="spec-k">Displays</span><span class="spec-dots"></span><span class="spec-v">span across all monitors, a mirror, Output Window, HDR wallpaper <em>pro</em></span></div>
       <div class="spec-row"><span class="spec-k">Broadcast</span><span class="spec-dots"></span><span class="spec-v">Spout SDR and FP16 HDR out, Spout in, OBS, 4K feeds, up to 60 fps <em>pro</em></span></div>
       <div class="spec-row"><span class="spec-k">Broadcast plus</span><span class="spec-dots"></span><span class="spec-v">NDI output, Spout output at 90 and 120 fps <em>studio</em></span></div>
@@ -1147,10 +1207,10 @@ html.js .unit-in.in{opacity:1;transform:none}
   </div>
 </section>
 
-<!-- ============ U6 PRICING ============ -->
+<!-- ============ U7 PRICING ============ -->
 <section class="unit" id="pricing"><span id="pro" style="position:absolute;top:-52px" aria-hidden="true"></span>
   <div class="unit-in">
-    <div class="unit-tag"><b>U6</b> PRICING</div>
+    <div class="unit-tag"><b>U7</b> PRICING</div>
     <h2 class="unit-title">Buy once. No subscription.</h2>
     <div class="tiers">
       <div class="tier">
@@ -1179,10 +1239,10 @@ html.js .unit-in.in{opacity:1;transform:none}
   </div>
 </section>
 
-<!-- ============ U7 FOOTAGE ============ -->
+<!-- ============ U8 FOOTAGE ============ -->
 <section class="unit" id="watch">
   <div class="unit-in">
-    <div class="unit-tag"><b>U7</b> FOOTAGE</div>
+    <div class="unit-tag"><b>U8</b> FOOTAGE</div>
     <h2 class="unit-title">Nineteen seconds, in motion.</h2>
     <div class="vid" id="vid">
       <button class="vid-load" id="vid-load" aria-label="Play the teaser video" data-yt="GmMpX47Zdgs" data-title="IKANDY teaser video" data-track="demo">
@@ -1205,10 +1265,10 @@ html.js .unit-in.in{opacity:1;transform:none}
   </div>
 </section>
 
-<!-- ============ U8 FAQ ============ -->
+<!-- ============ U9 FAQ ============ -->
 <section class="unit" id="questions">
   <div class="unit-in">
-    <div class="unit-tag"><b>U8</b> BEFORE YOU PATCH IN</div>
+    <div class="unit-tag"><b>U9</b> BEFORE YOU PATCH IN</div>
     <h2 class="unit-title">The useful answers.</h2>
     <div class="requirements"><b>What it needs:</b> Windows 10 or 11 (64-bit), Steam, 8 GB RAM, 2 GB of free storage, an audio output device, and a DirectX 12 GPU with WebGPU support (NVIDIA GTX 900 series, AMD RX 400 series, or Intel UHD 600 and newer). IKANDY 1.7 was tested on NVIDIA graphics cards only; AMD and Intel graphics cards were not tested. Core visual playback runs locally. Internet access is used for installation, updates, and optional online features.</div>
     <div class="faq-grid">
@@ -1216,7 +1276,7 @@ html.js .unit-in.in{opacity:1;transform:none}
       <details><summary>Will Discord trigger the visuals?</summary><p>Only if you choose the whole system mix. Per-app capture can listen to one selected music app while ignoring Discord, notification sounds, and everything else.</p></details>
       <details><summary>Does IKANDY work with 5.1 or 7.1 speakers?</summary><p>Yes, when your player uses Windows shared audio. IKANDY can mix surround sound down to stereo for visuals and recordings without changing your speaker settings. If IKANDY can't hear your music, try shared mode in your player and turn off encoded audio passthrough.</p></details>
       <details><summary>Is the AI a subscription?</summary><p>No. AI scene generation is optional and bring-your-own-key. You pay the supported provider directly at its published rates; IKANDY sells no AI credits.</p></details>
-      <details><summary>What is the difference between Pro and Studio?</summary><p>Pro adds creation (AI Create, Shader Import, Image Studio, My Scenes), desktop wallpaper, multi-monitor span and a mirror, the Output Window, OBS and Spout output up to 60 fps at 4K, Spout input up to 60 fps, Steam Workshop publishing and the Workshop scenes marked PRO, the Quick Access Ring and the pets. Studio, which is not available yet, adds the Stage console with the Phrase Tape and MIX, app and game capture with Capture FX, Spout output at 90 and 120 fps, NDI output, projection mapping, MIDI and OSC, microphone and line-in input, mirroring to several screens at once, and the Preset Lab. Your own video loops are on every tier.</p></details>
+      <details><summary>What is the difference between Pro and Studio?</summary><p>Pro adds Create (pieces, The Lab, the Shader and Image pages, AI Create) and My Scenes, desktop wallpaper, multi-monitor span and a mirror, the Output Window, OBS and Spout output up to 60 fps at 4K, Spout input up to 60 fps, Steam Workshop publishing and the Workshop scenes marked PRO, the Quick Access Ring and the pets. Studio, which is not available yet, adds the Stage console with the Phrase Tape and MIX, app and game capture with Capture FX, Spout output at 90 and 120 fps, NDI output, projection mapping, MIDI and OSC, microphone and line-in input, and mirroring to several screens at once. Your own video loops are on every tier.</p></details>
       <details><summary>Is Studio available?</summary><p>Not yet. The Studio DLC is not on Steam yet. Its features ship inside the app today and unlock when the DLC goes live, with its own 14-day launch offer. Locked workspaces show a live preview behind the upgrade card, so you can see exactly what you would be buying.</p></details>
       <details><summary>Does it do HDR?</summary><p>Yes, at every tier. On an HDR display IKANDY presents in scRGB with headroom you set from 1.5x to 4x, and a status line in Setup, PICTURE names exactly why a frame is or is not in HDR. Wide gamut output follows displays that report Display P3. Recordings are saved as standard range video.</p></details>
       <details><summary>Is it just MilkDrop?</summary><p>No, and the MilkDrop part is not the MilkDrop you remember. Presets run on WARPCORE, IKANDY's own engine, in HDR, next to GLSL and WGSL shaders, WebGPU compute worlds, seven 3D fractal families, Three.js scenes, your own imports and AI-written scenes, all finished by the same post chain.</p></details>

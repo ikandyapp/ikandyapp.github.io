@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self' blob:; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Create: make your own visuals : IKANDY user guide</title>
+<link rel="canonical" href="https://ikandy.app/guide/create.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IKANDY","item":"https://ikandy.app/"},{"@type":"ListItem","position":2,"name":"User guide","item":"https://ikandy.app/guide.html"},{"@type":"ListItem","position":3,"name":"Create: make your own visuals : IKANDY user guide","item":"https://ikandy.app/guide/create.html"}]}</script>
+<meta name="description" content="Make your own music visuals in IKANDY: put your name, your logo or a 3D model in a piece, choose what the music moves, and save it for your show. What you can bring, every style and effect, and the keys.">
+<link rel="icon" href="../icon.ico">
+<!-- Consent-based website analytics are managed by analytics.js; Google Analytics is not loaded before opt-in. -->
+<script src="../assets/analytics-bootstrap.js"></script>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/ik.css">
+<link rel="stylesheet" href="../assets/guide.css">
+<style>
+body{padding-top:var(--nav-h)}
+nav.rail{position:fixed!important;top:0!important;left:0!important;right:0!important;
+  display:block!important;padding:0!important;height:var(--nav-h)!important;
+  background:linear-gradient(180deg,#191920,var(--rail))!important;
+  border-bottom:1px solid #000!important;max-width:none!important}
+nav.rail .rail-in{max-width:var(--maxw);margin:0 auto;height:100%;padding:0 24px;
+  display:flex;align-items:center;gap:22px}
+footer.ftr{display:block!important;text-align:left!important;padding:0!important;margin:0!important;
+  background:var(--chassis-deep)!important;border-top:1px solid #000!important;max-width:none!important}
+.wiki-wrap{max-width:880px;margin:0 auto;padding:56px 24px 80px}
+.crumb{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:22px;display:flex;gap:10px;align-items:center}
+.crumb a{color:var(--ink-3)} .crumb a:hover{color:var(--vu-amber)}
+.crumb .hueled{width:7px;height:7px;border-radius:50%;background:var(--hue);
+  box-shadow:0 0 8px var(--hue)}
+.wiki-wrap h1{font-family:var(--display);font-weight:800;text-transform:uppercase;
+  font-size:clamp(34px,6vw,54px);line-height:1;margin:0 0 14px;letter-spacing:.01em}
+.wiki-lead{color:var(--ink-2);font-size:16.5px;max-width:640px;margin:0 0 34px}
+.wiki-wrap section{padding:34px 0 6px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+.pn a{border:1px solid var(--rule);border-radius:5px;padding:16px 18px;display:block;
+  background:var(--panel);transition:border-color .18s,transform .18s}
+.pn a:hover{text-decoration:none;border-color:var(--hue,#8f3512);transform:translateY(-2px)}
+.pn .lbl{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--ink-3);
+  text-transform:uppercase}
+.pn .ttl{color:var(--ink);font-weight:600;margin-top:4px}
+.pn .nxt{text-align:right}
+@media(max-width:640px){.pn{grid-template-columns:1fr}}
+.wiki-note{border:1px solid var(--rule);border-left:3px solid var(--vu-amber);
+  border-radius:3px;background:var(--panel);padding:14px 18px;color:var(--ink-2);
+  font-size:14px;margin:26px 0}
+/* page-local: reference tables, pictures and the jump list */
+.si-tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius);margin:20px 0}
+.si-tbl table{border-collapse:collapse;width:100%;font-size:14px}
+.si-tbl th,.si-tbl td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--rule-soft);
+  vertical-align:top;color:var(--ink-2)}
+.si-tbl tr:last-child td{border-bottom:0}
+.si-tbl th{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-3);background:var(--panel);white-space:nowrap}
+.si-tbl td code{white-space:nowrap}
+.si-shot{margin:26px 0 8px}
+.si-shot img{height:auto;min-height:0;opacity:1}
+.si-tbl td strong{color:var(--ink);font-weight:600}
+.wiki-wrap section>p{margin:0 0 16px}
+.wiki-wrap section>.lead{color:var(--ink-2);font-weight:400}
+.si-shot{margin:26px 0 20px}
+.si-shot img{width:100%;max-width:none}
+@media(max-width:640px){.si-tbl th{white-space:normal}}
+.cr-toc{display:flex;flex-wrap:wrap;gap:8px 16px;margin:26px 0 0;font-size:14px;line-height:1.9}
+.cr-toc b{flex-basis:100%;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:400}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="rail" aria-label="Main">
+  <div class="rail-in">
+    <a class="rail-logo" href="../index.html"><span class="rail-led" aria-hidden="true"></span>IKANDY</a>
+    <button class="rail-toggle" aria-label="Menu">MENU</button>
+    <div class="rail-links">
+      <a href="../index.html#rooms">Who it's for</a>
+      <a href="../index.html#spec">Engine</a>
+      <a href="../pricing/index.html">Pricing</a>
+      <a href="../guide.html" class="active">Guide</a>
+      <a href="../artists.html">Artists</a>
+    </div>
+    <div class="rail-cta-group"><a class="btn-steam rail-cta" href="https://store.steampowered.com/app/4813240/IKANDY/" target="_blank" rel="noopener">Get IKANDY on Steam</a><span class="rail-beta-note">Free to play</span></div>
+  </div>
+</nav>
+<main id="main-content" class="wiki-wrap" style="--hue:#ff7a2f">
+  <div class="crumb"><a href="../guide.html">User guide</a><span>/</span><span class="hueled" aria-hidden="true"></span><span style="color:var(--ink-2)">Create</span></div>
+  <h1>Create</h1>
+  <p class="wiki-lead">Create is an instrument for making your own visuals. A piece is a background with solid objects in front of it, and everything you touch shows in the picture at once.</p>
+
+<div class="wiki-note">This page describes IKANDY 1.9.19. Create is available in Pro and Studio, and so is playing the pieces made with it. <a href="../pricing/index.html">See pricing</a>.</div>
+
+<figure class="si-shot">
+  <img class="guide-screenshot" src="../assets/product/create/create.webp" width="1280" height="720" alt="The Create screen. A gold heart breaks apart and burns in front of a red MilkDrop picture. On the left, a key to add things and a row for the heart with its finishes. Below the picture, four faders named Pulse, Scatter, Twist and Sparkle, the keys Kick, Bass, Mid and Treble, a Build pad, and the finished pieces Headliner, On Air, Crystal Ball and Heartburn.">
+</figure>
+
+<p class="cr-toc"><b>On this page</b> <a href="#first">Your first piece</a> <a href="#bring">What you can bring</a> <a href="#look">Styles and effects</a> <a href="#music">What the music moves</a> <a href="#anything">Pictures on anything</a> <a href="#lab">The Lab</a> <a href="#backgrounds">Backgrounds and shapes</a> <a href="#hand">Play it by hand</a> <a href="#pages">Shader and Image pages</a> <a href="#save">Save it for your show</a> <a href="#model">A 3D model of your pet</a> <a href="#keys">Keys</a> <a href="#trouble">If something does not open</a></p>
+
+<section id="first">
+<h2>Your first piece</h2>
+<p class="lead">You do not start from an empty screen. Thirteen finished pieces are waiting, and each one plays the moment you press it.</p>
+<ol class="steps">
+  <li><strong>Play some music.</strong> IKANDY moves to whatever this PC is playing.</li>
+  <li><strong>Open Create</strong> from the Workspaces rail and press one of the thirteen pieces, or its number key. <strong>Backgrounds</strong> changes only what is behind. <strong>Random</strong> gives you another version of the part you picked.</li>
+  <li><strong>Press Add</strong> and type your name, or bring in a logo or a 3D model. Drag a thing to move it, and drag its corners to size it.</li>
+  <li><strong>Press a style.</strong> Styles sets the material and the effects in one press.</li>
+  <li><strong>Drag Kick, Bass, Mid or Treble onto the picture.</strong> The places it can move light up, and you see what it does before you let go.</li>
+  <li><strong>Press Save.</strong> Your piece goes to My Scenes, under Made in Create.</li>
+</ol>
+<p>The thirteen pieces are Headliner, On Air, Crystal Ball, Heartburn, Your Name, Low End, Last Dance, Wild Rose, Visor, Crowned, Ice, Night Shift and Lights Out.</p>
+</section>
+
+<section id="bring">
+<h2>What you can bring</h2>
+<p class="lead">Press <strong>Add</strong> for words, a shape, a photo, a movie, MilkDrop, a shader, a 3D model or a layer over the whole picture. A piece can hold seven things in front of its background.</p>
+
+<figure class="si-shot">
+  <img class="guide-screenshot" src="../assets/product/create/name.webp" width="1280" height="720" loading="lazy" alt="The word NOVA in solid gold, breaking apart and struck by lightning over laser beams and a wet floor. The Effects page is open beside it with Fire, Lightning, Shockwave, Burn away, Smoke, Shield, Hologram and Echoes.">
+</figure>
+
+<div class="si-tbl"><table>
+<thead><tr><th scope="col">Bring</th><th scope="col">What works</th><th scope="col">Good to know</th></tr></thead>
+<tbody>
+<tr><td><strong>Words</strong></td><td>Your name, a title, a message</td><td>They become solid letters. If a letter cannot be drawn yet, IKANDY tells you which one.</td></tr>
+<tr><td><strong>A logo or a photo</strong></td><td>PNG or JPG</td><td>A logo that can stand free becomes a solid object. A photo stays a picture, and it can go on any object or behind everything.</td></tr>
+<tr><td><strong>A movie</strong></td><td>MP4, up to 4096 pixels a side</td><td>It plays without its sound.</td></tr>
+<tr><td><strong>A 3D model</strong></td><td>One GLB file, up to 32 MB and 400,000 triangles</td><td>It keeps its own colors, or takes any finish. <a href="#model">How to make one</a>.</td></tr>
+<tr><td><strong>MilkDrop presets</strong></td><td>Any preset in your MilkDrop library</td><td>One piece can play two different ones.</td></tr>
+<tr><td><strong>Shaders</strong></td><td>Any shader in your library</td><td>One piece can play two different ones. Bring in new ones on the <a href="#pages">Shader page</a>.</td></tr>
+</tbody></table></div>
+
+<p>You can also drop a file on the picture. Drop it on a thing to put it there, or on the background to put it behind. If you have nothing to bring, there are 19 shapes to start from: Ring, Ball, Cube, Pyramid, Diamond, Star, Heart, Bolt, Helmet, Skull, Mirror ball, Speaker, Crown, Rose, Television, Fractal, Bloom, Horns and Tower.</p>
+</section>
+
+<section id="look">
+<h2>Styles and effects</h2>
+<p class="lead">Under the picked thing, press Chrome, Gold, Glass, Black or Dots to choose what it is made of. Or press a style and change everything at once.</p>
+
+<figure class="si-shot">
+  <img class="guide-screenshot" src="../assets/product/create/styles.webp" width="1280" height="720" loading="lazy" alt="One skull in nine styles, in three rows of three. Top row: Clean, Molten and Storm. Middle row: Inferno, Ice and Ghost. Bottom row: Burnout, Overload and Dots.">
+</figure>
+
+<p>These are the nine styles, from the top left: Clean, Molten, Storm, Inferno, Ice, Ghost, Burnout, Overload and Dots. Ice grows frost and icicles. Molten cracks open on the bass. Inferno burns all over. The <strong>Effects</strong> page then shows the faders of the style you picked, and <strong>Show all effects</strong> brings up the rest.</p>
+<p>There are fourteen effects, and any object can have them: Fire, Smoke, Lightning, Shield, Shockwave, Hologram, Burn away, Echoes, Lava, Frost, Rain, Current, Embers and Cold mist.</p>
+<p>Under <strong>Picture</strong> you choose the color, the size, the speed and the shape of what you picked. <strong>Wet floor</strong> lays water under everything and mirrors it. <strong>Lock</strong> keeps your color on every background and on Random.</p>
+</section>
+
+<section id="music">
+<h2>What the music moves</h2>
+<p class="lead">Drag <strong>Kick</strong>, <strong>Bass</strong>, <strong>Mid</strong> or <strong>Treble</strong> onto the picture. The faders under <strong>Music moves</strong> say how far each move goes. Press the name of a fader to pick what it does.</p>
+<div class="si-tbl"><table>
+<thead><tr><th scope="col">Move</th><th scope="col">What you see</th></tr></thead>
+<tbody>
+<tr><td><strong>Pulse</strong></td><td>It swells with the sound.</td></tr>
+<tr><td><strong>Scatter</strong></td><td>Every hit breaks it open somewhere new, and it is whole again on the beat.</td></tr>
+<tr><td><strong>Twist</strong></td><td>It winds up round its middle.</td></tr>
+<tr><td><strong>Sparkle</strong></td><td>Its light glitters.</td></tr>
+<tr><td><strong>Rush</strong></td><td>It moves far back while the music builds. On the drop it jumps at you, past its place, and settles.</td></tr>
+<tr><td><strong>Spin</strong></td><td>Each hit gives it a push. It keeps turning and slows down by itself.</td></tr>
+<tr><td><strong>Jump</strong></td><td>It hops up and lands on the beat.</td></tr>
+<tr><td><strong>Flip</strong></td><td>A full turn over on a big hit or a drop.</td></tr>
+<tr><td><strong>Shake</strong></td><td>It rattles as if the speakers push it.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="anything">
+<h2>Put a picture on it, or behind it</h2>
+<p class="lead">A photo, a movie, a MilkDrop picture or a shader can go on any solid object, or fill the background.</p>
+
+<figure class="si-shot">
+  <img class="guide-screenshot" src="../assets/product/create/anything.webp" width="1280" height="720" loading="lazy" alt="A ball wearing a moving shader breaks apart in front of the Switch background. The pads below choose the background.">
+</figure>
+
+<ol class="steps">
+  <li>Pick a thing or the background, and press the key with the picture on it.</li>
+  <li><strong>Add new</strong> takes a photo or a movie from this PC, and the ones you have added stand under it. <strong>MilkDrop library</strong> opens your presets, and <strong>Your shaders</strong> opens the shaders in your library.</li>
+  <li>To lay a picture over everything, add a <strong>Layer</strong>. It moves to its own sound, and it mixes in with Screen, Add, Cut black or Cover.</li>
+</ol>
+</section>
+
+<section id="lab">
+<h2>The Lab: MilkDrop pictures of your own</h2>
+<p class="lead">Press the key with the picture on it, then <strong>The Lab</strong>. Start from one of twelve templates and change its motion, lines, colors, trails and bend, or press <strong>Surprise me</strong>.</p>
+
+<figure class="si-shot">
+  <img class="guide-screenshot" src="../assets/product/create/lab.webp" width="1280" height="720" loading="lazy" alt="The Lab, open beside a skull that wears a MilkDrop picture. The panel shows twelve templates, the keys Surprise me, More like this and Code, choices for Motion, Lines, Colors, Trails and Bend, and faders for Speed, Zoom, Turn and Warp.">
+</figure>
+
+<p>If you write MilkDrop equations, <strong>Code</strong> opens them. Write your own, press <strong>Apply</strong> to play them at once, and save the result to your MilkDrop library.</p>
+</section>
+
+<section id="backgrounds">
+<h2>Backgrounds you can fly through, and shapes that grow</h2>
+<p class="lead">There are nine backgrounds. Besides a MilkDrop picture or one of your own, you can choose Switch, Low Sun, Wildstyle, Backline, Cathedral, Machine, Black Hole or Infinity.</p>
+
+<figure class="si-shot">
+  <img class="guide-screenshot" src="../assets/product/create/infinity.webp" width="1280" height="720" loading="lazy" alt="The Fractal shape, a mirror ball with smaller mirror balls on it, floating in the endless hall of the Infinity background.">
+</figure>
+
+<p>Three of them are places: a flooded cathedral, a machine tunnel and a black hole. <strong>Infinity</strong> is a flight without an end through a fractal hall, in the colors of your piece. Every kick sends light down it and a drop throws you forward.</p>
+
+<figure class="si-shot">
+  <img class="guide-screenshot" src="../assets/product/create/grow.webp" width="1280" height="720" loading="lazy" alt="A gold Bloom, a flower of many pointed petals, grows over the Low Sun background. The panel beside it has a Growth page.">
+</figure>
+
+<p><strong>Bloom</strong>, <strong>Horns</strong> and <strong>Tower</strong> grow while they play. A kick runs out along every arm, a build winds them up and a drop opens them.</p>
+</section>
+
+<section id="hand">
+<h2>Play it by hand</h2>
+<p class="lead">Drag the background to bend it. When the track climbs, hold <strong>Build</strong> or the B key, then let go. If the next beat is close, the drop waits for it.</p>
+
+<figure class="si-shot">
+  <img class="guide-screenshot" src="../assets/product/create/build.webp" width="1280" height="720" loading="lazy" alt="A television plays a MilkDrop picture while the Build pad is held down. The pad is lit and reads LET GO to drop.">
+</figure>
+
+<p><strong>Hide</strong> takes the controls off the screen. Your hands move the picture, never the song.</p>
+<p>Press A to go between two versions of a piece. <strong>Undo</strong> and <strong>Redo</strong> take back or bring back every step.</p>
+</section>
+
+<section id="pages">
+<h2>The Shader and Image pages</h2>
+<p class="lead">Shader Import and Image Studio are pages of Create now, with the same pads, sliders and keys. Your shader or your logo fills the screen while you work on it, and one key puts it in a piece.</p>
+
+<h3>Shader</h3>
+<p>Paste code, open a file, or bring in your own work from Shadertoy. The numbers at the top of a shader are sliders. A raymarched shader can show a skull, a crown or a model of your own, and bend it like anything else in there. <strong>AI Create</strong> is on this page too. <a href="shader-import.html">The Shader Import guide</a> explains what a shader can ask IKANDY for.</p>
+
+<figure class="si-shot">
+  <img class="guide-screenshot" src="../assets/product/create/shader-page.webp" width="1280" height="720" loading="lazy" alt="The Shader page with a shader called Chrome Sea: white skulls rise from liquid chrome. Beside it are the keys Paste code, Open a file, My Shadertoy, JSON export, Splat capture and AI Create, a list of what the shader needs, and sliders with names such as Hot, Cold and Crowd.">
+</figure>
+
+<h3>Image</h3>
+<p>The Image page is the workshop for artwork that appears in the show. Drag the artwork on the picture to move it, pull a corner to size it, and turn it by the round handle. Pads pick looks and effects, and faders shape them. <strong>Live</strong> puts it on the show, and a second press takes it off. <strong>Use in a piece</strong> takes it to the Piece page as a picture.</p>
+
+<figure class="si-shot">
+  <img class="guide-screenshot" src="../assets/product/create/image-page.webp" width="1280" height="720" loading="lazy" alt="The Image page. A NOVA logo with handles for moving and sizing it lies over a running piece. Beside it are Logo, Image and SVG, with AI Mesh and Set Piece marked Studio, a LIVE pad, and the looks Flow, Spectral Tide, Resonance, Silk and Aurora.">
+</figure>
+</section>
+
+<section id="save">
+<h2>Save it for your show</h2>
+<p class="lead"><strong>Save</strong> always makes a new piece. It goes to My Scenes, under Made in Create, and it is under <strong>Yours</strong> the next time you open Create. With one of your own pieces open, <strong>Update</strong> saves over it instead.</p>
+
+<figure class="si-shot">
+  <img class="guide-screenshot" src="../assets/product/create/saved.webp" width="1280" height="720" loading="lazy" alt="My Scenes in the Library, with a shelf called Made in Create that holds eight saved pieces.">
+</figure>
+
+<p>A piece plays like any other card in My Scenes: favorite it or add it to a playlist, and with Studio give it a Stage cue. AUTO and PILOT can pick it too. A piece you did not save is there again when you open Create, also after closing IKANDY.</p>
+</section>
+
+<section id="model">
+<h2>Make a 3D model of your pet</h2>
+<p class="lead">Your dog, your car or your own head can be the thing that breaks open on the kick. Create takes any 3D model that is one GLB file. Here is how to get one.</p>
+<h3>From a photo</h3>
+<p>This is the quickest way. Some websites turn a photo into a 3D model with AI. Use one sharp photo with the whole animal in it, even light and a plain background, and download the result as GLB. The colors of the fur come along in the file.</p>
+<h3>With your phone</h3>
+<p>A 3D scanning app builds a model from many photos taken all the way round. Whatever you scan has to keep still, so this suits a statue, a toy or a sleeping pet.</p>
+<h3>By hand</h3>
+<p>Blender is free and gives you the most control. Paint the fur into the texture, because IKANDY does not read the hair Blender makes.</p>
+<h3>What the file needs</h3>
+<p>It is one GLB file with everything inside, up to 32 MB and 400,000 triangles, and 50,000 to 100,000 is plenty. The color texture is a PNG or a JPEG. Animations in the file do not play. The music moves the model instead.</p>
+<h3>Bring it in</h3>
+<p>In Create, press <strong>Add</strong>, then <strong>3D Model</strong>, or drop the file on the picture. It comes in its own colors. Choose another color under <strong>Picture</strong>, or <strong>Original</strong> to go back to them. Then give it a style and let the music at it.</p>
+<div class="wiki-note">Before you share a model with other people, read the terms of the website you made it on. Some limit what you may do with models from a free plan.</div>
+</section>
+
+<section id="keys">
+<h2>Keys</h2>
+<div class="si-tbl"><table>
+<thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>1</code> to <code>9</code></td><td>Press the pad with that number</td></tr>
+<tr><td><code>R</code></td><td>Random</td></tr>
+<tr><td><code>C</code></td><td>Next color</td></tr>
+<tr><td><code>A</code></td><td>Go between two versions of the piece</td></tr>
+<tr><td><code>B</code></td><td>Hold to build, let go to drop</td></tr>
+<tr><td><code>F</code></td><td>Hide or show the controls</td></tr>
+<tr><td>Arrow keys</td><td>Bend the background, or nudge the picked thing</td></tr>
+<tr><td>Mouse wheel</td><td>Size a thing, with the pointer on the picture</td></tr>
+<tr><td><code>Delete</code></td><td>Take away the picked thing</td></tr>
+<tr><td><code>Ctrl+Z</code>, <code>Ctrl+Y</code></td><td>Undo and redo</td></tr>
+<tr><td><code>Ctrl+S</code></td><td>Save the piece of yours that is open, or a new one if none is</td></tr>
+<tr><td><code>Ctrl+Shift+S</code></td><td>Save as a new piece</td></tr>
+<tr><td><code>Esc</code></td><td>Go back one step</td></tr>
+</tbody></table></div>
+<p>Double click a fader to put it back where it started. On the Shader and Image pages, F still hides and shows the controls; the other keys belong to the Piece page.</p>
+</section>
+
+<section id="trouble">
+<h2>If something does not open</h2>
+<ul class="b">
+  <li><strong>An image.</strong> Try a PNG or a JPG.</li>
+  <li><strong>A movie.</strong> Try an MP4, up to 4096 pixels a side.</li>
+  <li><strong>A 3D model.</strong> It has to be one GLB file. Open the model in Blender and choose File, Export, glTF 2.0. Set the format to glTF Binary and the images to JPEG, and leave compression off. That fixes most files. If IKANDY says it is too detailed, bring it down to 400,000 triangles or fewer.</li>
+  <li><strong>Nothing moves.</strong> IKANDY moves to the sound of this PC. Play some music, and see <a href="audio-sources.html">Audio sources</a> if it still stands still.</li>
+  <li><strong>The picture does not keep up.</strong> Lower Visual Quality in Setup, Picture. Glass with a movie in it on a 4K screen asks the most of your graphics card.</li>
+</ul>
+<div class="callout tip">
+  <span class="callout-label">Tier note</span>
+  Create is available in Pro and Studio, and so is playing the pieces made with it. AI Mesh, Set Pieces and Stage cues need Studio, which is not on Steam yet. See <a href="../pricing/index.html">pricing</a>; the Steam page is authoritative.
+</div>
+</section>
+
+  <div class="pn"><a href="remote-control.html" style="--hue:#d24dff"><span class="lbl">&larr; Previous</span><span class="ttl" style="display:block">MIDI, phone remote, gamepad</span></a><a class="nxt" href="shader-import.html" style="--hue:#33c9e0"><span class="lbl">Next &rarr;</span><span class="ttl" style="display:block">Shader import + reactivity</span></a></div>
+</main>
+<footer class="ftr">
+  <div class="ftr-in">
+    <div class="ftr-grid">
+      <div>
+        <p class="ftr-brand">IKANDY</p>
+        <p class="ftr-note">Audio-reactive visualizer and VJ instrument for Windows 10 / 11. Core visual playback runs locally; optional online features require an internet connection.</p>
+        <p style="margin-top:18px"><a class="btn-steam" href="https://store.steampowered.com/app/4813240/IKANDY/" target="_blank" rel="noopener">Get IKANDY on Steam</a></p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="../guide.html">User guide</a></li>
+          <li><a href="../pricing/index.html">Pricing</a></li>
+          <li><a href="../artists.html">Artist program</a></li>
+          <li><a href="../arcade/index.html">Arcade</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Technical disclosures</h4>
+        <ul>
+          <li><a href="../ikandy-smart-auto-prior-art.html">Smart Auto prior art</a></li>
+          <li><a href="../ikandy-ai-error-sandbox.html">AI error sandbox</a></li>
+          <li><a href="../ikandy-vis-format.html">.vis format</a></li>
+          <li><a href="../scene-contract.html">Scene contract</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal + contact</h4>
+        <ul>
+          <li><a href="../privacy.html">Privacy policy</a></li>
+          <li><a href="../security.html">Security</a></li>
+          <li><a href="../license.html">License</a></li>
+          <li><a href="../eula.html">EULA</a></li>
+          <li><a href="../credits.html">Credits</a></li>
+          <li><a href="mailto:support@ikandy.app">support@ikandy.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr-plate">
+      <span>MODEL IKANDY &middot; REV 2026.2 &middot; <span class="amber">OUT NOW ON STEAM</span></span>
+      <span>Made by a human who likes loud music. &copy; 2026 L&amp;R Entertainment LLC &middot; IKANDY&trade;</span>
+    </div>
+  </div>
+</footer>
+<script src="../analytics.js" defer></script>
+<script src="../assets/site-shell.js" defer></script>
+</body>
+</html>
