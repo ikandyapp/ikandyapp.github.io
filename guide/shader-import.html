@@ -113,7 +113,7 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
   <h1>Shader import + reactivity</h1>
   <p class="wiki-lead">A shader is a small program, usually one text file, that paints a picture on your graphics card, frame after frame. Bring one into IKANDY and it can react to the sound IKANDY hears. This page walks through the Shader page of Create step by step, then gives the IKANDY Shader Contract: what a shader can ask IKANDY for, and what IKANDY gives it. Only IGNITE, Fix with AI and AI Create need an AI key.</p>
 
-<div class="wiki-note"><strong>Coming soon in 1.9.19:</strong> Shader Import becomes the <a href="create.html#pages">Shader page of Create</a>, and the steps and the picture below show that page. In the version on Steam today, and in the 60 second video, it is a screen called Shader Import: <strong>Play</strong> is <strong>Load</strong>, <strong>What it needs</strong> is <strong>What this shader asks for</strong>, <strong>Your shaders</strong> is <strong>Open from My Scenes</strong>, <strong>Publish</strong> is <strong>Publish to Workshop</strong> and <strong>Export</strong> is <strong>Export file</strong>. Lines marked <strong>coming in 1.9.19</strong> are not in it yet.</div>
+<div class="wiki-note"><strong>New in 1.9.19:</strong> Shader Import is the <a href="create.html#pages">Shader page of Create</a>. The key that was called Load is <strong>Play</strong> now. The 60 second video below still shows the older screen. Lines marked <strong>new in 1.9.6</strong> or <strong>new in 1.9.19</strong> arrived with that version.</div>
 
 <figure class="si-video" id="video">
   <figcaption class="si-video-cap">Watch a shader learn to follow the music, in 60 seconds. The captions are in the picture, and there is no sound.</figcaption>
@@ -146,7 +146,7 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 <li><strong>Shadertoy</strong> code, or its JSON export (<strong>JSON export</strong>). A shader with several tabs comes in from its JSON export with its passes; a sound or cubemap pass is skipped.</li>
 <li><strong>ISF</strong> (<code>.fs</code> or <code>.isf</code> with a JSON header). Its INPUTS become knobs.</li>
 <li><strong>GLSL Sandbox</strong>, <strong>KodeLife</strong> and <strong>Bonzomatic</strong> (new in 1.9.6).</li>
-<li><strong>twigl</strong>, including the one-line shaders people post (coming in 1.9.19).</li>
+<li><strong>twigl</strong>, including the one-line shaders people post (new in 1.9.19).</li>
 <li><strong>WGSL</strong>, a WebGPU shader.</li>
 <li>Plain GLSL with <code>void main()</code>, and Book of Shaders style code (<code>u_time</code>, <code>u_resolution</code>).</li>
 </ul>
@@ -175,7 +175,7 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 <li><strong>Basic</strong> (no AI, one click) adds a gentle brightness lift on the bass and warmth on the treble.</li>
 </ul>
 <h4 id="sliders">Sliders of its own</h4>
-<p>Coming in 1.9.19. Numbers, switches and colors written at the top of a GLSL shader, above its first function, become sliders when you press Play. They stand under <strong>Sliders</strong>, and on the console as knobs. Drag <strong>Bass</strong>, <strong>Mid</strong>, <strong>Treble</strong> or <strong>Volume</strong> onto one and the music moves it; press that word on the slider to let it go. Save keeps where you left them. <a href="#value-list">How to write such a list</a> is below.</p>
+<p>New in 1.9.19. Numbers, switches and colors written at the top of a GLSL shader, above its first function, become sliders when you press Play. They stand under <strong>Sliders</strong>, and on the console as knobs. Drag <strong>Bass</strong>, <strong>Mid</strong>, <strong>Treble</strong> or <strong>Volume</strong> onto one and the music moves it; press that word on the slider to let it go. Save keeps where you left them. <a href="#value-list">How to write such a list</a> is below.</p>
 <p>Beside Sliders, <strong>Top of Intensity</strong> lets you choose how strongly this scene reacts at the top of the Intensity dial: press Preview at 11, then pull the slider down until the scene reacts the way you like. See <a href="#intensity-top">Set the top of Intensity</a>.</p>
 
 <h3>4. Save or share</h3>
@@ -183,7 +183,7 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 <li><strong>Save.</strong> Set the artist under <strong>Made by</strong>, then press Save. The shader lands in <a href="library.html">My Scenes</a>, in <strong>Your Shaders</strong> at the top, still credited to its artist, and it stays there on your PC. When you opened a saved scene, Save offers its name, so saving your changes over it is one step; it still asks before it overwrites.</li>
 <li><strong>A missing picture</strong> does not stop a saved scene from opening. If one of its picture files was deleted, the scene opens without that picture and says so; open it on the Shader page to choose the picture again.</li>
 <li><strong>Your knobs are saved where you left them</strong> (new in 1.9.6), so a scene you share opens with your settings. A color you pick for a shader knob is kept too.</li>
-<li><strong>Use in a piece</strong> (coming in 1.9.19) saves the shader and puts it on an object in your <a href="create.html">Create piece</a>. A piece takes GLSL shaders, not WGSL.</li>
+<li><strong>Use in a piece</strong> (new in 1.9.19) saves the shader and puts it on an object in your <a href="create.html">Create piece</a>. A piece takes GLSL shaders, not WGSL.</li>
 <li><strong>Publish</strong> shares the scene on the <a href="workshop.html">Steam Workshop</a> (publishing is a Pro feature). Save the shader first: the key opens the same publish screen as every other Workshop button, with an Artist line for who made the original work, and its card on the Workshop names that artist beside you. <strong>Export</strong> saves it as a file you can share by hand.</li>
 <li>Scenes you share on the Workshop or export to a file carry their input choices, their Edges and Pixels settings, and every picture and cube face you picked (new in 1.9.6), and a download brings them back. A scene that uses saved pictures, any of IKANDY&rsquo;s own inputs or Mipmap says <strong>Requires IKANDY 1.9.6</strong> at the top of its Workshop description; an older IKANDY shows those inputs as empty. Scenes made from a personal photo, and scenes you downloaded, cannot be shared again.</li>
 <li><strong>Your shaders</strong>, the first row of pads, holds what you saved. Press one to open it again; the &times; on it deletes the scene from My Scenes.</li>
@@ -207,7 +207,7 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 <li>If no AI key is saved, IGNITE asks for it right there: pick your provider, add its key, and IGNITE checks it and carries on. <strong>Cancel</strong> leaves your shader exactly as it was.</li>
 <li>If IGNITE stops because of the key (none saved, the AI notice not accepted, or the provider refused the key), it says so and offers <strong>Set up your AI key</strong>.</li>
 <li><strong>Revert</strong> takes you back to the Apply screen with the same proposals and ticks, so you can try a different mix without asking the model again.</li>
-<li>IGNITE can also write a list of named sliders for the numbers that matter, and explain the parts of the shader in comments (coming in 1.9.19). Each is a tick in its review.</li>
+<li>IGNITE can also write a list of named sliders for the numbers that matter, and explain the parts of the shader in comments (new in 1.9.19). Each is a tick in its review.</li>
 <li>IGNITE shows every change, applies what you approve, then leaves the result running for you to <strong>Keep</strong> or <strong>Revert</strong>. Keep closes the window. To tune how hard the result reacts, use <a href="#intensity-top">Top of Intensity</a>.</li>
 </ul>
 <h3 id="intensity-top">Set the top of Intensity</h3>
@@ -235,7 +235,7 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 <tr><td>Other inputs</td><td>Buffer A to D (what that pass drew), its own last frame (for trails and feedback), an image (the picture on that input tile; with none, the shared image, then a gray pattern), a cubemap (six square faces you pick on that tile, or the built-in cube), or one of IKANDY&rsquo;s own (new in 1.9.6): noise textures, the Stone, Wood and Marble pictures, two 3D volumes and the Keyboard. Buffers keep 32-bit numbers, as on Shadertoy (16-bit on a graphics card that cannot read 32-bit buffers smoothly). Passes run A, B, C, D, then Image: reading an earlier pass gives this frame&rsquo;s result, reading itself or a later pass gives the previous frame.</td></tr>
 <tr><td>The bound image and its depth</td><td>Every tabbed pass can read the bound image with <code>userImg(uv)</code> (black until an image is bound). IKANDY works out the image&rsquo;s depth on its own: read <code>userDepth(uv)</code> only when <code>u_userDepthOn</code> says it is ready, because depth can be pending or unavailable.</td></tr>
 <tr><td>Knobs</td><td>Up to 12 of its own on the console, from one comment block or a list of values at the top (Layer two), or an ISF shader&rsquo;s INPUTS.</td></tr>
-<tr><td>A 3D model</td><td>Coming in 1.9.19, GLSL only. Call <code>modelAt(p)</code> and <code>modelSkin(p)</code>. See <a href="#model">A 3D model in a shader</a>.</td></tr>
+<tr><td>A 3D model</td><td>New in 1.9.19, GLSL only. Call <code>modelAt(p)</code> and <code>modelSkin(p)</code>. See <a href="#model">A 3D model in a shader</a>.</td></tr>
 <tr><td>Credit</td><td>The artist field. Check it before you save. A saved shader keeps its credit in My Scenes; the Artists shelf lists credited Workshop downloads and the credited scenes IKANDY ships. A JSON export carries its author when it has one; a pasted shader&rsquo;s <code>Author:</code> or <code>Artist:</code> line in its first five lines fills an empty field; ISF reads its CREDIT. New in 1.9.6: GLSL Sandbox, KodeLife and Bonzomatic files are read for <code>Author:</code>, <code>Artist:</code>, <code>Created by</code> or <code>@author</code> in their first header comment lines. Nothing is guessed: no name found means no name.</td></tr>
 <tr><td>Its last frame</td><td>A buffer that reads itself gets its last frame; WGSL reads <code>prevFrame</code>. New in 1.9.6: GLSL Sandbox <code>backbuffer</code>, KodeLife <code>prevFrame</code> and Bonzomatic <code>texPreviousFrame</code> become a buffer reading itself, and ISF <code>PERSISTENT</code> passes keep their contents when they name a target.</td></tr>
 </tbody>
@@ -253,7 +253,7 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 <tr><td>ISF (<code>.fs</code> or <code>.isf</code>)</td><td>Translated; INPUTS become knobs.</td></tr>
 <tr><td>Book of Shaders style</td><td>Its names (<code>u_time</code>, <code>u_resolution</code>) are mapped.</td></tr>
 <tr><td>WGSL</td><td>Runs on WebGPU.</td></tr>
-<tr><td>twigl (coming in 1.9.19)</td><td>Translated, the one-line shaders people post included.</td></tr>
+<tr><td>twigl (new in 1.9.19)</td><td>Translated, the one-line shaders people post included.</td></tr>
 <tr><td>GLSL Sandbox (new in 1.9.6)</td><td>Translated; <code>time</code>, <code>mouse</code>, <code>resolution</code> and <code>backbuffer</code> are mapped.</td></tr>
 <tr><td>KodeLife (new in 1.9.6)</td><td>Translated; its <code>vec3 spectrum</code> becomes IKANDY&rsquo;s smoothed bass, mid and treble; image inputs read the one bound image.</td></tr>
 <tr><td>Bonzomatic (new in 1.9.6)</td><td>Translated; <code>texFFT</code> reads the live spectrum; <code>texNoise</code> and <code>texChecker</code> are drawn by IKANDY; other image inputs read the one bound image.</td></tr>
@@ -263,7 +263,7 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 <p>A GLSL Sandbox, KodeLife or Bonzomatic shader loads, saves and plays like any other imported shader. Pasting one steps aside when other editor tabs already hold code.</p>
 
 <h3 id="model">A 3D model in a shader</h3>
-<p>Coming in 1.9.19. A GLSL shader can have a 3D model in its own world, so that it can be mirrored, bent, melted or repeated like anything else it draws with rays. Call one of these and IKANDY writes the function for you:</p>
+<p>New in 1.9.19. A GLSL shader can have a 3D model in its own world, so that it can be mirrored, bent, melted or repeated like anything else it draws with rays. Call one of these and IKANDY writes the function for you:</p>
 <div class="si-pre"><code><span class="k">float</span> modelAt(<span class="k">vec3</span> p);     <span class="c">// how far p is from the model; below 0 inside it</span>
 <span class="k">vec3</span>  modelSkin(<span class="k">vec3</span> p);   <span class="c">// the color of its picture nearest to p; ask once, where a ray met it</span></code></div>
 <ul class="include-list">
@@ -382,7 +382,7 @@ footer.ftr{display:block!important;text-align:left!important;padding:0!important
 <p>New in 1.9.6. When you Save, each knob&rsquo;s current value becomes its saved starting value, so the scene opens the way you left it for anyone you share it with. A player&rsquo;s own changes stay theirs: opening a scene never overwrites a value they set, and an update only moves the knobs they left alone. To change a starting value, open the scene on the Shader page, move the knob (or edit the <code>default</code> in the block and press Play), then Save. A fresh paste or a dropped file starts at the block&rsquo;s own defaults.</p>
 
 <h3 id="value-list">Or a list of values at the top</h3>
-<p>Coming in 1.9.19, GLSL only. Lines like these, above the first function, become sliders when you press Play. Your text is not changed:</p>
+<p>New in 1.9.19, GLSL only. Lines like these, above the first function, become sliders when you press Play. Your text is not changed:</p>
 <div class="si-pre"><code><span class="k">#define</span> CAM_DIST 15.                      <span class="c">// camera distance (5 to 40)</span>
 <span class="k">const float</span> HAZE = 0.4;                   <span class="c">// how thick the haze is</span>
 <span class="k">#define</span> SKY_COLOR vec3(0.05, 0.08, 0.2)   <span class="c">// color of the sky</span>
@@ -501,9 +501,9 @@ value = clamp(knob &times; (1 + band &times; gain), min, max)</div>
 <p>No. Everything above except IGNITE and AI Create works without a key and offline. A key adds <strong>IGNITE</strong>, which reads a shader that does not react and proposes changes for you to review before anything applies; <strong>Fix with AI</strong>, which can offer a repair for a compile error; and <strong>AI Create</strong>, which writes whole scenes from a prompt. The cost is what your own provider charges. See <a href="ai-generation.html">AI scene generation</a>.</p>
 
 <h3>Can I make my own MilkDrop pictures in IKANDY?</h3>
-<p>Coming soon in 1.9.19: <a href="create.html#lab">The Lab</a> in Create starts from a template, or from equations you write yourself, and saves the result to your MilkDrop library. To bring in presets you already have, choose Import Preset Folder: IKANDY converts the supported files and checks them before adding eligible presets to the library. See <a href="visualizers.html">Visualizers + presets</a>.</p>
+<p>Yes, since IKANDY 1.9.19. <a href="create.html#lab">The Lab</a> in Create starts from a template, or from equations you write yourself, and saves the result to your MilkDrop library. To bring in presets you already have, choose Import Preset Folder: IKANDY converts the supported files and checks them before adding eligible presets to the library. See <a href="visualizers.html">Visualizers + presets</a>.</p>
 
-<div class="wiki-note">Shader import ships in the Pro tier, alongside the AI shader studio. See <a href="../pricing/index.html">pricing</a>; the Steam page is authoritative. Written for IKANDY 1.9.19, coming soon. This page teaches Shader Contract 4.</div>
+<div class="wiki-note">Shader import ships in the Pro tier, alongside the AI shader studio. See <a href="../pricing/index.html">pricing</a>; the Steam page is authoritative. Accurate as of IKANDY 1.9.19. This page teaches Shader Contract 4.</div>
 </section>
 
   <div class="pn"><a href="create.html" style="--hue:#ff7a2f"><span class="lbl">&larr; Previous</span><span class="ttl" style="display:block">Create</span></a><a class="nxt" href="ai-generation.html" style="--hue:#33e0ff"><span class="lbl">Next &rarr;</span><span class="ttl" style="display:block">AI scene generation</span></a></div>
