@@ -545,6 +545,7 @@ html.js .unit-in.in{opacity:1;transform:none}
   color:var(--ink-3);margin:18px 0 0}
 @media(max-width:860px){.product-grid{grid-template-columns:1fr}.product-shot img{aspect-ratio:16/9}}
 #create .product-shot img{aspect-ratio:16/9}
+#create .product-shot video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .create-wide{margin:28px 0 18px}
 .create-why{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.02em;text-transform:uppercase;margin:46px 0 0}
 .create-more{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:26px 0 0;font-size:15px}
@@ -1018,8 +1019,11 @@ html.js .unit-in.in{opacity:1;transform:none}
     <h2 class="unit-title">Put your name in it. Let the music break it.</h2>
     <p class="unit-lead"><strong>Coming soon in IKANDY 1.9.19.</strong> Create is an instrument for making your own visuals. Start with a finished piece, put your name, your logo or a 3D model in it, and let the music break it, burn it and light it up.</p>
     <figure class="product-shot create-wide">
-      <img src="assets/product/create/create.webp" width="1280" height="720" alt="The Create screen in IKANDY: a gold heart breaks apart and burns in front of a red MilkDrop picture, with faders, music keys and finished pieces around it" loading="lazy" decoding="async">
-      <figcaption><b>The Create screen</b>Everything you touch shows in the picture at once.</figcaption>
+      <video controls preload="none" playsinline width="1280" height="720" poster="assets/video/ikandy-create-poster.jpg" aria-label="IKANDY Create in 95 seconds: ten steps from a finished piece to your own visuals">
+    <source src="assets/video/ikandy-create-720p.mp4" type="video/mp4">
+    <p>Your browser cannot play this video here. <a href="assets/video/ikandy-create-720p.mp4">Download the video (MP4, 29 MB)</a>.</p>
+  </video>
+      <figcaption><b>See Create in 95 seconds</b>Ten steps, from a finished piece to your own. The video has music and flashing light.</figcaption>
     </figure>
     <div class="product-grid">
       <figure class="product-shot">
