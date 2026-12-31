@@ -108,6 +108,7 @@
   var railItems = [
     { label: 'Why IKANDY', href: 'idea.html', current: pagePath.slice(-10) === '/idea.html' },
     { label: 'The app', href: 'index.html#product', current: onHome },
+    { label: 'Guide', href: 'guide.html', current: pagePath.slice(-11) === '/guide.html' || pagePath.indexOf('/guide/') !== -1 },
     { label: 'Pricing', href: 'pricing/index.html', current: onPricing },
     { label: 'Artists', href: 'artists.html', current: pagePath.slice(-13) === '/artists.html' }
   ];

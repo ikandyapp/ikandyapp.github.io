@@ -190,6 +190,9 @@ h1.unit-title,h2.unit-title{
 .ftr li{margin:0 0 9px}
 .ftr a{color:var(--ink-2);font-size:14px}
 .ftr a:hover{color:var(--vu-amber)}
+/* the menu and footer link colors must not repaint the Steam button */
+.ftr .btn-steam,.ftr .btn-steam:hover,.rail-links .btn-steam,.rail-links .btn-steam:hover{color:#0e0e11}
+.ftr .btn-steam{font-size:11px}
 .ftr-brand{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.05em;
   margin:0 0 10px;background:linear-gradient(90deg,#33e0ff,#ff5a1f 55%,#ff3dd8);
   -webkit-background-clip:text;background-clip:text;color:transparent}

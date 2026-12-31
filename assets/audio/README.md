@@ -9,4 +9,4 @@
   shipped audio without changing its audible playback path.
 
 The five music programs are loaded only after a visitor selects one. The
-desktop app and the arcade music library are not part of this system.
+desktop app is not part of this system.

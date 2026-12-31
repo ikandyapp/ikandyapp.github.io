@@ -1,30 +1,16 @@
-# IKANDY Website and Arcade — Third-Party Notices Dossier
+# IKANDY Website — Third-Party Notices Dossier
 
 Reviewed: 2026-07-10
 
-This file records the third-party material shipped by the IKANDY website and browser arcade, plus the application components publicly disclosed on `credits.html`. It complements, but does not replace, the machine-generated `THIRD_PARTY_LICENSES.txt` that must ship with the retail desktop application.
+This file records the third-party material shipped by the IKANDY website, plus the application components publicly disclosed on `credits.html`. It complements, but does not replace, the machine-generated `THIRD_PARTY_LICENSES.txt` that must ship with the retail desktop application.
 
 ## Cleared and documented in this repository
 
 | Component | Use | License/evidence |
 | --- | --- | --- |
-| IKAMP synthwave playlist | Five browser-arcade MP3 files | CC0 1.0; verified source and shipped-file hashes in `arcade/music/LICENSES.md` |
-| Webamp | Local IKAMP player bundle | MIT; `arcade/LICENSE-webamp.txt` |
-| skifree.js | Powder game base | MIT; `arcade/skifree/LICENSE-skifree.md` |
-| Hammer.js | Included in the skifree.js bundle | MIT; `arcade/skifree/LICENSE-hammerjs.txt` |
-| Mousetrap | Included in the skifree.js bundle | Apache 2.0 plus upstream exceptions; `arcade/skifree/LICENSE-mousetrap.txt` |
 | Self-hosted web fonts | Archivo, Big Shoulders, Martian Mono, Press Start 2P, VT323, Cinzel, Limelight, Bebas Neue, DM Sans, Space Mono | SIL OFL 1.1; copyright notices and license in `assets/fonts/OFL-1.1.txt` |
 | Butterchurn engine | Desktop visualizer engine disclosed on the credits page | MIT; `legal/licenses/BUTTERCHURN-MIT.txt` |
 | butterchurn-presets repository | Upstream preset package | Repository MIT notice; `legal/licenses/BUTTERCHURN-PRESETS-MIT.txt` |
-
-## First-party artwork (recorded here to close the provenance trail)
-
-The browser arcade's IKAMP player skin, `arcade/ikamp.wsz`, is **original artwork
-authored for IKANDY** (© 2026 L&R Entertainment LLC), not a third-party work. Every
-bitmap was generated from scratch; only the `.wsz` sprite-coordinate layout — the
-functional interoperability spec of the classic skin format — is shared with other
-skins. This entry is kept because it replaced (2026-07-22) an earlier third-party skin
-("winamp noir", © Nathanael Cabral, 2000) that had shipped without a license grant.
 
 ## Evidence retained elsewhere and still requiring a release-package check
 

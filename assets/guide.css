@@ -17,7 +17,7 @@
   body {
     background: var(--bg);
     color: var(--txt);
-    font-family: -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    font-family: 'Archivo',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
     overflow-x: hidden;
   }
 
@@ -201,7 +201,7 @@ nav {
     font-size: 13px;
     color: var(--dim);
     text-decoration: none;
-    font-family: -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    font-family: 'Archivo',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
     border-bottom: 1px solid transparent;
     transition: color .2s, border-color .2s;
   }
@@ -591,7 +591,7 @@ nav {
   }
 
   .cdz-desc {
-    font-family: -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    font-family: 'Archivo',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
     font-size: 10px;
     color: var(--dim);
     text-align: center;
@@ -654,7 +654,7 @@ nav {
     list-style: none;
     cursor: pointer;
     padding: 16px 24px;
-    font-family: -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    font-family: 'Archivo',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
     font-size: 15px;
     color: var(--txt);
     position: relative;
